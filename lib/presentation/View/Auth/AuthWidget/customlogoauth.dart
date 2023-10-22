@@ -18,7 +18,7 @@ class CustomLogoAuth extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20)
                     ),
                     child: Image.asset(
-                       Assets.assetsImagesSplashViewImage,
+                       Assets.imagesSplashViewImage,
                       height: 80,
                       // fit: BoxFit.fill,
                     )),

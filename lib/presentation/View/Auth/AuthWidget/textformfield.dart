@@ -24,19 +24,17 @@ class CustomTextForm extends StatelessWidget {
         hintText: HintText,
         label: Text(LabelText),
         focusedBorder: OutlineInputBorder(
-           borderSide: const BorderSide(color: Colors.teal),
+          borderSide: const BorderSide(color: Colors.teal),
           borderRadius: BorderRadius.circular(20),
-          
         ),
         border: OutlineInputBorder(
-           borderSide: const BorderSide(color: Colors.grey),
+          borderSide: const BorderSide(color: Colors.grey),
           borderRadius: BorderRadius.circular(20),
         ),
         enabledBorder: OutlineInputBorder(
-     borderSide: const BorderSide(color: Colors.grey),
+          borderSide: const BorderSide(color: Colors.grey),
           borderRadius: BorderRadius.circular(20),
         ),
-       
       ),
     );
   }
