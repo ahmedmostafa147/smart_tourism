@@ -7,23 +7,22 @@ import 'package:smart_tourism/Core/End%20Points/endpoints.dart';
 class DeleteAccController extends GetxController {
   final RxBool isLoading = false.obs;
 
-  Future<void> deleteAccount(int userId) async {
+  Future<void> deleteUserAccount() async {
     try {
-       isLoading.value = true;
-      
+      isLoading.value = true;
+
+      // Get the authentication token from shared preferences
       final SharedPreferences prefs = await SharedPreferences.getInstance();
       final String? token = prefs.getString('token');
 
-     
+      // Make sure token exists
       if (token == null) {
         throw 'User is not logged in';
       }
 
-      final Uri url = Uri.parse(ApiEndPoints.baseUrl +
-          ApiEndPoints.authEndpoints.deleteEmail +
-          '?user_id=$userId');
-
-     
+      // Send the delete account request with the authentication token in the headers
+      final Uri url = Uri.parse(
+          ApiEndPoints.baseUrl + ApiEndPoints.authEndpoints.deleteEmail);
       final http.Response response = await http.delete(
         url,
         headers: <String, String>{
@@ -32,29 +31,27 @@ class DeleteAccController extends GetxController {
         },
       );
 
-     
+      // Check the response status code
       if (response.statusCode == 200) {
-        Get.snackbar("Success", "Delete Email Success",
+        // Clear token from shared preferences
+        await prefs.remove('token');
+
+        Get.snackbar("Success", "Account Deleted Successfully",
             snackPosition: SnackPosition.BOTTOM,
             backgroundColor: Colors.teal,
             colorText: Colors.white);
-        Get.offAllNamed('/login');
-      } else {
-        Get.snackbar("Field", "Delete Email Failed",
-            snackPosition: SnackPosition.BOTTOM,
-            backgroundColor: Colors.red,
-            colorText: Colors.white);
 
+        // Navigate to login screen
+        Get.offNamed('/login');
+      } else {
         throw 'Account deletion failed: ${response.statusCode}';
       }
     } catch (error) {
-       Get.snackbar("Error", "Failed to delete account: $error",
+      Get.snackbar("Error", error.toString(),
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.red,
           colorText: Colors.white);
-    }
-     finally {
-      // Hide loading indicator
+    } finally {
       isLoading.value = false;
     }
   }
