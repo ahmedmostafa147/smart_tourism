@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
 
 class TextFieldSearch extends StatelessWidget {
   const TextFieldSearch({super.key});
@@ -21,7 +20,7 @@ class TextFieldSearch extends StatelessWidget {
               padding:
                   const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
               child: Text(
-                "Search".tr,
+                "Search",
                 style: TextStyle(
                   color: Colors.grey,
                   fontSize: 20,

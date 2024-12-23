@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import '../Auth/Login/login.dart';
-import '../../Core/constants/images.dart';
+import '../../Core/utils/constants/images.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../widget/BottomNavigationBar/bottom_navigation_bar.dart';
 
@@ -12,7 +12,8 @@ class MyCustomSplashScreen extends StatefulWidget {
   _MyCustomSplashScreenState createState() => _MyCustomSplashScreenState();
 }
 
-class _MyCustomSplashScreenState extends State<MyCustomSplashScreen> with TickerProviderStateMixin {
+class _MyCustomSplashScreenState extends State<MyCustomSplashScreen>
+    with TickerProviderStateMixin {
   static const int animationDuration = 3000;
 
   double _fontSize = 2;
@@ -27,15 +28,17 @@ class _MyCustomSplashScreenState extends State<MyCustomSplashScreen> with Ticker
   void initState() {
     super.initState();
 
-    _controller = AnimationController(vsync: this, duration: const Duration(seconds: 3))
-      ..addListener(() {
-        setState(() {
-          _textOpacity = 1.0;
-        });
-      });
+    _controller =
+        AnimationController(vsync: this, duration: const Duration(seconds: 3))
+          ..addListener(() {
+            setState(() {
+              _textOpacity = 1.0;
+            });
+          });
 
     _animation = Tween<double>(begin: 40, end: 20).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.fastLinearToSlowEaseIn),
+      CurvedAnimation(
+          parent: _controller, curve: Curves.fastLinearToSlowEaseIn),
     );
 
     _controller.forward();
@@ -50,14 +53,7 @@ class _MyCustomSplashScreenState extends State<MyCustomSplashScreen> with Ticker
   }
 
   Future<void> _checkLoginStatus() async {
-    final prefs = await SharedPreferences.getInstance();
-    final token = prefs.getString('token');
-
-    if (token != null) {
-      Get.off(() => NavBar());
-    } else {
-      Get.off(() => LoginView());
-    }
+    context.go('/bottomNaveBar');
   }
 
   void _updateFontSize() {

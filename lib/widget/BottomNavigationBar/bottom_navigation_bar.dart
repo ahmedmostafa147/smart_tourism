@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
-import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
-import 'package:smart_tourism/View/Search/home_search.dart';
-import 'package:smart_tourism/View/Search/result_search.dart';
+import '../../View/Search/home_search.dart';
 import '../../View/Favorite/favorite.dart';
 import '../../View/Profile/Information Screen.dart';
 import '../../View/Home/home.dart';
 import '../../View/Plan/plan.dart';
-import '../../Core/constants/images.dart';
+import '../../Core/utils/constants/images.dart';
+import "package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart";
 
 class NavBar extends StatefulWidget {
   const NavBar({super.key});
@@ -27,7 +25,7 @@ class _NavBarState extends State<NavBar> {
   }
 
   List<Widget> _buildScreens() => [
-        const HomeView(),
+        HomeView(),
         HomeSearchScreen(),
         Plan(),
         FavoritesScreen(),
@@ -38,7 +36,7 @@ class _NavBarState extends State<NavBar> {
         PersistentBottomNavBarItem(
           textStyle: TextStyle(
               fontSize: 12.sp, fontFamily: "Mano", fontWeight: FontWeight.w600),
-          title: "Discover".tr,
+          title: "Discover",
           icon: ImageIcon(
             AssetImage(
               Assets.imagesHouseBlank,
@@ -50,7 +48,7 @@ class _NavBarState extends State<NavBar> {
         PersistentBottomNavBarItem(
           textStyle: TextStyle(
               fontSize: 12.sp, fontFamily: "Mano", fontWeight: FontWeight.w600),
-          title: "Search".tr,
+          title: "Search",
           icon: ImageIcon(
             AssetImage(
               Assets.imagesSearch,
@@ -62,7 +60,7 @@ class _NavBarState extends State<NavBar> {
         PersistentBottomNavBarItem(
           textStyle: TextStyle(
               fontSize: 12.sp, fontFamily: "Mano", fontWeight: FontWeight.w600),
-          title: "Plan".tr,
+          title: "Plan",
           icon: ImageIcon(
             AssetImage(Assets.imagesBusiness),
           ),
@@ -72,7 +70,7 @@ class _NavBarState extends State<NavBar> {
         PersistentBottomNavBarItem(
           textStyle: TextStyle(
               fontSize: 12.sp, fontFamily: "Mano", fontWeight: FontWeight.w600),
-          title: "Favorites".tr,
+          title: "Favorites",
           icon: ImageIcon(
             AssetImage(Assets.imagesSquareHeart),
           ),
@@ -82,7 +80,7 @@ class _NavBarState extends State<NavBar> {
         PersistentBottomNavBarItem(
           textStyle: TextStyle(
               fontSize: 12.sp, fontFamily: "Mano", fontWeight: FontWeight.w600),
-          title: "Account".tr,
+          title: "Account",
           icon: ImageIcon(
             AssetImage(
               Assets.imagesCircleUser,
@@ -101,13 +99,5 @@ class _NavBarState extends State<NavBar> {
       navBarHeight: 60.h,
       bottomScreenMargin: 60.h,
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      popAllScreensOnTapOfSelectedTab: true,
-      itemAnimationProperties: const ItemAnimationProperties(
-        duration: Duration(milliseconds: 100),
-        curve: Curves.ease,
-      ),
-      screenTransitionAnimation: const ScreenTransitionAnimation(
-        animateTabTransition: true,
-      ),
       navBarStyle: NavBarStyle.style9);
 }

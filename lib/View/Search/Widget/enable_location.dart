@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
 
 class ContainerEnableLocation extends StatelessWidget {
   const ContainerEnableLocation({super.key});
@@ -14,14 +13,14 @@ class ContainerEnableLocation extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Nearest to you'.tr,
+              'Nearest to you',
               style: TextStyle(
                 fontSize: 24.sp,
                 fontWeight: FontWeight.w600,
               ),
             ),
             Text(
-              'View All'.tr,
+              'View All',
               style: TextStyle(fontSize: 17.sp, color: Colors.teal),
             ),
           ],
@@ -34,14 +33,14 @@ class ContainerEnableLocation extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Discover Places'.tr,
+              'Discover Places',
               style: TextStyle(
                 fontSize: 24.sp,
                 fontWeight: FontWeight.w600,
               ),
             ),
             Text(
-              'View All'.tr,
+              'View All',
               style: TextStyle(fontSize: 17.sp, color: Colors.teal),
             ),
           ],

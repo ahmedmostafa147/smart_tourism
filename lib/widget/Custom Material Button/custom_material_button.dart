@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:smart_tourism/Core/constants/font.dart';
 
 class CustomMaterialButton extends StatelessWidget {
   final String buttonText;
@@ -29,7 +28,6 @@ class CustomMaterialButton extends StatelessWidget {
       child: Text(buttonText,
           style: TextStyle(
             fontSize: 16.sp,
-            fontFamily: TextFontStyle.Mano
           )),
     );
   }

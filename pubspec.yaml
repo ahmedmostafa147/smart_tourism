@@ -4,59 +4,93 @@ publish_to: 'none'
 version: 1.0.0+1
 environment:
   sdk: '>=3.1.4 <4.0.0'
-dependencies:
-  flutter:
-    sdk: flutter
-  flutter_screenutil: ^5.9.0
-  geocoding: ^3.0.0
-  geolocator: ^12.0.0
-  get: ^4.6.6
-  google_generative_ai: ^0.4.3
-  image_picker: ^1.1.2
-  intl: ^0.19.0
-  loading_indicator: ^3.1.1
-  persistent_bottom_nav_bar: ^5.0.2
-  shared_preferences: ^2.2.3
-  cached_network_image:
-  shimmer: ^3.0.0
-  flutter_markdown: ^0.7.2+1
 
+dependencies:
+  # UI and Design Libraries
+  flutter_screenutil: ^5.9.0 # مكتبة لضبط الأبعاد بناءً على حجم الشاشة
+  cached_network_image: ^3.4.1 # لتحميل وعرض الصور من الإنترنت بكفاءة
+  flutter_markdown: ^0.7.2+1 # لعرض محتوى Markdown في التطبيق
+  flutter_localizations:
+    sdk: flutter # لدعم الترجمة واللغات المتعددة
+  
+  # State Management
+  flutter_bloc: ^8.1.3 # مكتبة إدارة الحالة باستخدام Bloc
+  bloc: ^8.1.2 # مكتبة BloC الأساسية
+  equatable: ^2.0.5 # لتسهيل مقارنة الكائنات في BloC
+
+  # Navigation
+  go_router: ^14.6.2 # مكتبة للتنقل بين الشاشات مع دعم مسارات مرنة
+  
+  # Localization
+  easy_localization: ^3.0.3 # لتسهيل الترجمة وإدارة اللغات المتعددة
+  
+  # Storage
+  shared_preferences: ^2.3.4 # لتخزين البيانات المحلية في SharedPreferences
+
+  # Network and Internet
+  internet_connection_checker: ^1.0.0 # للتحقق من حالة الاتصال بالإنترنت
+
+  # Location and Maps
+  geocoding: ^3.0.0 # لتحويل الإحداثيات الجغرافية إلى عناوين
+  geolocator: ^13.0.2 # للحصول على الموقع الجغرافي للجهاز
+
+  # Media
+  image_picker: ^1.1.2 # لاختيار الصور والفيديو من الجهاز
+  
+  # Alerts and Loading Indicators
+  loading_indicator: ^3.1.1 # لعرض مؤشرات التحميل أثناء العمليات الطويلة
+  
+  # AI and Session Management
+  google_generative_ai: ^0.4.3 # مكتبة للتفاعل مع الذكاء الاصطناعي من جوجل
+
+  # Utils
+  logger: ^2.0.2 # مكتبة لتسجيل البيانات والأخطاء
+  dartz: ^0.10.1 # مكتبة توفر دوال معادلات في دارت
+
+  # Dependency Injection
+  get_it: ^8.0.3 # لتسجيل الكائنات وحلول الـ Dependency Injection
+  persistent_bottom_nav_bar: ^6.2.1
 
 dev_dependencies:
-  flutter_launcher_icons: "^0.13.1"
+  flutter_launcher_icons: ^0.14.2 # لإنشاء أيقونة التطبيق تلقائيًا
   flutter_test:
-    sdk: flutter
+    sdk: flutter # لاختبار التطبيقات
+  bloc_test: ^9.1.5 # لاختبار تطبيقات Bloc
+  flutter_lints: ^5.0.0 # لتطبيق القواعد اللينية على الكود
+  mockito: ^5.4.4 # لاختبار الـ mocks
 
 flutter_assets:
-  assets_path: Assets/Images/
-  output_path: lib/Core/constants/
+  assets_path: assets/images/
+  output_path: lib/Core/utils/constants
   filename: images.dart
   field_prefix: null
   flutter_lints: ^3.0.0
+
 flutter:
   uses-material-design: true
   assets:
-    - Assets/Images/
-    - Assets/Database/
-    - Assets/Fonts/
+    - assets/images/
+    - assets/fonts/
+    - assets/translations/
   fonts:
     - family: Rubik
       fonts:
-        - asset: Assets/Fonts/Rubik/Rubik-Bold.ttf
-        - asset: Assets/Fonts/Rubik/Rubik-Regular.ttf
+        - asset: assets/fonts/Rubik/Rubik-Bold.ttf
+        - asset: assets/fonts/Rubik/Rubik-Regular.ttf
     - family: Play
       fonts:
-        - asset: Assets/Fonts/Play/PlaypenSans-Bold.ttf
-        - asset: Assets/Fonts/Play/PlaypenSans-Regular.ttf
+        - asset: assets/fonts/Play/PlaypenSans-Bold.ttf
+        - asset: assets/fonts/Play/PlaypenSans-Regular.ttf
     - family: Cairo
       fonts:
-        - asset: Assets/Fonts/Cairo/Cairo-Bold.ttf
-        - asset: Assets/Fonts/Cairo/Cairo-Regular.ttf
-        - asset: Assets/Fonts/Cairo/Cairo-Medium.ttf
+        - asset: assets/fonts/Cairo/Cairo-Bold.ttf
+        - asset: assets/fonts/Cairo/Cairo-Regular.ttf
+        - asset: assets/fonts/Cairo/Cairo-Medium.ttf
     - family: Mano
       fonts:
-        - asset: Assets/Fonts/Mano/manolomono.otf
+        - asset: assets/fonts/Mano/manolomono.otf
+
 flutter_launcher_icons:
   android: "launcher_icon"
-  image_path: "Assets/Images/SplashViewImage.png"
+  image_path: "assets/images/SplashViewImage.png"
   min_sdk_android: 21 # android min sdk min:16, default 21

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../Core/constants/images.dart';
+import '../../../Core/utils/constants/images.dart';
 
 class CustomLogoAuth extends StatelessWidget {
   const CustomLogoAuth({super.key});

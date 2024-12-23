@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
-import 'package:smart_tourism/Controller/todo/todo_controller.dart';
-import 'package:smart_tourism/widget/Custom%20Material%20Button/custom_material_button.dart';
+import '../../Controller/todo/todo_controller.dart';
+import '../../widget/Custom%20Material%20Button/custom_material_button.dart';
 
 class AddToDoScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    TodoController todoController = Get.put(TodoController());
     TextEditingController taskTitleController = TextEditingController();
     TextEditingController taskContentController = TextEditingController();
 
@@ -16,9 +14,7 @@ class AddToDoScreen extends StatelessWidget {
         title: Text('TODO List'),
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
-          onPressed: () {
-            Get.back();
-          },
+          onPressed: () {},
         ),
         actions: [
           IconButton(
@@ -74,24 +70,15 @@ class AddToDoScreen extends StatelessWidget {
                       padding: const EdgeInsets.only(top: 8.0),
                       child: Align(
                         alignment: Alignment.bottomCenter,
-                        child: Obx(
-                          () => CustomMaterialButton(
-                            onPressed: () {
-                              if (taskTitleController.text.isNotEmpty &&
-                                  taskContentController.text.isNotEmpty) {
-                                todoController.postToDo(
-                                  taskTitleController.text,
-                                  taskContentController.text,
-                                );
-                                taskTitleController.clear();
-                                taskContentController.clear();
-                                Get.back();
-                              }
-                            },
-                            buttonText: todoController.isLoading.value
-                                ? 'Loading...'
-                                : 'Add',
-                          ),
+                        child: CustomMaterialButton(
+                          onPressed: () {
+                            if (taskTitleController.text.isNotEmpty &&
+                                taskContentController.text.isNotEmpty) {
+                              taskTitleController.clear();
+                              taskContentController.clear();
+                            }
+                          },
+                          buttonText: 'Add',
                         ),
                       )),
                 ],

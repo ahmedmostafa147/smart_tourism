@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
-import 'package:smart_tourism/Controller/Survay/survay_controller.dart';
-import 'package:smart_tourism/Core/constants/font.dart';
-import 'package:smart_tourism/widget/Custom%20Material%20Button/custom_material_button.dart';
+import '../../Controller/Survay/survay_controller.dart';
+import '../../widget/Custom%20Material%20Button/custom_material_button.dart';
 
 class Survey extends StatefulWidget {
   @override
@@ -25,7 +23,6 @@ class _SurveyState extends State<Survey> {
   ];
 
   List<String> selectedTypes = [];
-  final SurveySaveController surveyController = Get.put(SurveySaveController());
 
   @override
   void initState() {
@@ -36,7 +33,7 @@ class _SurveyState extends State<Survey> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Tourism Preferences'.tr),
+        title: Text('Tourism Preferences'),
       ),
       body: SingleChildScrollView(
         physics: AlwaysScrollableScrollPhysics(),
@@ -48,7 +45,7 @@ class _SurveyState extends State<Survey> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Select Your Preferred Types of Tourism'.tr,
+                    'Select Your Preferred Types of Tourism',
                     style: TextStyle(
                       fontSize: 20.0.sp,
                       fontWeight: FontWeight.w400,
@@ -83,23 +80,13 @@ class _SurveyState extends State<Survey> {
                   SizedBox(height: 20.0.h),
                 ],
               ),
-              Obx(
-                () => surveyController.isLoading.value
-                    ? Center(child: CircularProgressIndicator())
-                    : CustomMaterialButton(
-                        buttonText: "Submit".tr,
-                        onPressed: () async {
-                          if (selectedTypes.isEmpty) {
-                            Get.snackbar(
-                              'Error'.tr,
-                              'Please select at least Two type of tourism'.tr,
-                            );
-                            return;
-                          } else {
-                            surveyController.submitSurvey(selectedTypes);
-                          }
-                        },
-                      ),
+              CustomMaterialButton(
+                buttonText: "Submit",
+                onPressed: () async {
+                  if (selectedTypes.isEmpty) {
+                    return;
+                  } else {}
+                },
               ),
             ],
           ),
@@ -131,11 +118,11 @@ class TourismTypeItem extends StatelessWidget {
         ),
         child: Center(
           child: Text(
-            type.tr,
+            type,
             style: TextStyle(
-                color: isSelected ? Colors.white : Colors.black,
-                fontSize: 14.sp,
-                fontFamily: TextFontStyle.Mano),
+              color: isSelected ? Colors.white : Colors.black,
+              fontSize: 14.sp,
+            ),
             textAlign: TextAlign.center,
           ),
         ),

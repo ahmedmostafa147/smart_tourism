@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
-import 'package:smart_tourism/routes.dart';
-import '../../../Core/constants/images.dart';
+
+import '../../../Core/utils/constants/images.dart';
 
 class ContainerOPtionsSearch extends StatelessWidget {
   const ContainerOPtionsSearch({super.key});
@@ -23,17 +22,13 @@ class CustomOptionsWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             CustomOption(
-                onTap: () {
-                  Get.toNamed(AppRoute.RandomRestaurantsScreen);
-                },
+                onTap: () {},
                 icon: ImageIcon(AssetImage(Assets.imagesRestaurant)),
-                label: 'Restaurant'.tr),
+                label: 'Restaurant'),
             CustomOption(
-                onTap: () {
-                  Get.toNamed(AppRoute.RandomHotelsScreen);
-                },
+                onTap: () {},
                 icon: ImageIcon(AssetImage(Assets.imagesBedAlt)),
-                label: 'Hotel'.tr),
+                label: 'Hotel'),
           ],
         ),
         SizedBox(height: 15.h),
@@ -41,17 +36,13 @@ class CustomOptionsWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             CustomOption(
-                onTap: () {
-                  Get.toNamed(AppRoute.RandomPlacesScreen);
-                },
+                onTap: () {},
                 icon: ImageIcon(AssetImage(Assets.imagesBuilding)),
-                label: 'Places'.tr),
+                label: 'Places'),
             CustomOption(
-                onTap: () {
-                  Get.toNamed(AppRoute.TodoHome);
-                },
+                onTap: () {},
                 icon: ImageIcon(AssetImage(Assets.imagesBallot)),
-                label: 'To Do List'.tr),
+                label: 'To Do List'),
           ],
         ),
       ],

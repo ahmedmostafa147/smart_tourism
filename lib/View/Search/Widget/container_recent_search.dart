@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
 
 class ContainerRecentSearch extends StatelessWidget {
   const ContainerRecentSearch({super.key});
@@ -14,9 +13,9 @@ class ContainerRecentSearch extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         reverse: true,
         children: [
-          RecentSearchItem(text: 'Cairo'.tr),
-          RecentSearchItem(text: 'Luxor'.tr),
-          RecentSearchItem(text: 'Egypt'.tr),
+          RecentSearchItem(text: 'Cairo'),
+          RecentSearchItem(text: 'Luxor'),
+          RecentSearchItem(text: 'Egypt'),
         ],
       ),
     );

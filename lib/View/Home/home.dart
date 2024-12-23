@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
-import 'package:smart_tourism/Controller/Get_Home/master_controller.dart';
-import 'package:smart_tourism/View/Home/widgets/custom_list_title.dart';
-import 'package:smart_tourism/View/Home/widgets/may_like.dart';
-import 'package:smart_tourism/View/Home/widgets/shammer.dart';
+import 'package:go_router/go_router.dart';
+import 'package:smart_tourism/Core/router/app_router.dart';
+import 'package:smart_tourism/Core/theme/app_text_styles.dart';
+import 'package:smart_tourism/widget/Custom%20Material%20Button/custom_material_button.dart';
+import '../../Controller/Get_Home/master_controller.dart';
+import 'widgets/custom_list_title.dart';
 import 'widgets/app_bar_home.dart';
 import 'widgets/container_center_home_screen.dart';
+import 'widgets/may_like.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    final HomeController controller = Get.put(HomeController());
     return Scaffold(
       appBar: CustomAppBarHome(),
       body: SingleChildScrollView(
@@ -32,13 +33,8 @@ class HomeView extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Discover'.tr,
-                    style: TextStyle(
-                      color: Colors.teal,
-                      fontSize: 32.sp,
-                      height: 1.3.sp,
-                      fontFamily: "Mano",
-                    ),
+                    'Discover',
+                    style: AppTextStyles.Head(context),
                   ),
                   SizedBox(height: 15.h),
                   ContainerOPtionsSearch(),
@@ -47,34 +43,15 @@ class HomeView extends StatelessWidget {
               ),
             ),
             SizedBox(height: 15.h),
-            Obx(() {
-              if (controller.isLoading.value) {
-                return ListView.builder(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemCount: 3,
-                  itemBuilder: (context, index) => ShimmerListTile(),
-                );
-              } else {
-                return Column(
-                  children: [
-                    if (controller.randomHotels.isNotEmpty) ...[
-                      HotelListView(hotels: controller.randomHotels),
-                      SizedBox(height: 15.h),
-                    ],
-                    if (controller.randomRestaurants.isNotEmpty) ...[
-                      RestaurantListView(
-                          restaurants: controller.randomRestaurants),
-                      SizedBox(height: 15.h),
-                    ],
-                    if (controller.randomPlaces.isNotEmpty) ...[
-                      PlaceListView(places: controller.randomPlaces),
-                      SizedBox(height: 15.h),
-                    ],
-                  ],
-                );
-              }
-            }),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 10.w),
+              child: CustomMaterialButton(
+                  buttonText: 'Join Our Community',
+                  onPressed: () {
+                    context.push('/community');
+                  }),
+            ),
+            SizedBox(height: 15.h),
             MayLikedListView(),
           ],
         ),
