@@ -1,6 +1,7 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppDimensions {
+  const AppDimensions._();
   // Padding & Margin
   static const double paddingXS = 4;
   static const double paddingS = 8;

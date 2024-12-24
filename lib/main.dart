@@ -52,8 +52,8 @@ class SmartTourism extends StatelessWidget {
                     localizationsDelegates: context.localizationDelegates,
                     supportedLocales: context.supportedLocales,
                     locale: Locale(languageState.languageCode),
-                    theme: AppTheme.light,
-                    darkTheme: AppTheme.dark,
+                    theme: AppTheme.light(languageState.languageCode),
+                    darkTheme: AppTheme.dark(languageState.languageCode),
                     themeMode: themeState.isDarkMode
                         ? ThemeMode.dark
                         : ThemeMode.light,

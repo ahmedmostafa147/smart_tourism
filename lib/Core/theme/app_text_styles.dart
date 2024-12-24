@@ -1,83 +1,60 @@
-// lib/core/theme/app_text_styles.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'app_colors.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:smart_tourism/Core/local_cubit/language_cubit.dart';
 
 class AppTextStyles {
-  static const String Play = 'Play';
-  static const String Rubik = 'Rubik';
-  static const String Cairo = 'Cairo';
-  static const String Mano = 'Mano';
-  // Method to get color based on theme mode
-  static Color _getTextColor(BuildContext context, bool isPrimary) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    return isPrimary
-        ? (isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary)
-        : (isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary);
+  const AppTextStyles._();
+  static const String rubik = 'Rubik';
+  static const String cairo = 'Cairo';
+  static const String mano = 'Mano';
+  static const String play = 'paly';
+  static const String blaka = 'Blaka';
+  static const String oi = 'Oi';
+
+  static String _getFontFamily(BuildContext context) {
+    final languageCubit = BlocProvider.of<LanguageCubit>(context);
+    return languageCubit.state.languageCode == 'ar' ? cairo : rubik;
   }
 
-  // Headlines
+  static TextStyle head(BuildContext context) => TextStyle(
+        fontSize: 32.sp,
+        height: 1.3.sp,
+        fontFamily: mano,
+      );
   static TextStyle h1(BuildContext context) => TextStyle(
         fontSize: 24.sp,
         fontWeight: FontWeight.bold,
-        color: _getTextColor(context, true),
-        fontFamily: Rubik,
+        fontFamily: _getFontFamily(context),
       );
 
   static TextStyle h2(BuildContext context) => TextStyle(
         fontSize: 20.sp,
         fontWeight: FontWeight.w600,
-        color: _getTextColor(context, true),
-        fontFamily: Rubik,
+        fontFamily: _getFontFamily(context),
       );
 
   static TextStyle h3(BuildContext context) => TextStyle(
         fontSize: 18.sp,
         fontWeight: FontWeight.w600,
-        color: _getTextColor(context, true),
-        fontFamily: 'Poppins',
+        fontFamily: _getFontFamily(context),
       );
 
-  // Body Text
   static TextStyle bodyLarge(BuildContext context) => TextStyle(
         fontSize: 16.sp,
         fontWeight: FontWeight.normal,
-        color: _getTextColor(context, true),
-        fontFamily: 'Roboto',
+        fontFamily: _getFontFamily(context),
       );
 
   static TextStyle bodyMedium(BuildContext context) => TextStyle(
         fontSize: 14.sp,
         fontWeight: FontWeight.normal,
-        color: _getTextColor(context, true),
-        fontFamily: 'Roboto',
+        fontFamily: _getFontFamily(context),
       );
 
   static TextStyle bodySmall(BuildContext context) => TextStyle(
         fontSize: 12.sp,
         fontWeight: FontWeight.normal,
-        color: _getTextColor(context, false),
-        fontFamily: 'Roboto',
-      );
-
-  // Chat Styles
-  static TextStyle chatMessage(BuildContext context) => TextStyle(
-        fontSize: 15.sp,
-        fontWeight: FontWeight.normal,
-        color: _getTextColor(context, true),
-        fontFamily: 'Roboto',
-      );
-
-  static TextStyle timestamp(BuildContext context) => TextStyle(
-        fontSize: 11.sp,
-        fontWeight: FontWeight.normal,
-        color: _getTextColor(context, false),
-        fontFamily: 'Roboto',
-      );
-  static TextStyle Head(BuildContext context) => TextStyle(
-        fontSize: 32.sp,
-        height: 1.3.sp,
-        fontFamily: 'Mano',
-        color: _getTextColor(context, false),
+        fontFamily: _getFontFamily(context),
       );
 }

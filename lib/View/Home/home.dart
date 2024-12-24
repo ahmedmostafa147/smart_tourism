@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:smart_tourism/Core/router/app_router.dart';
+import 'package:smart_tourism/Core/theme/app_colors.dart';
 import 'package:smart_tourism/Core/theme/app_text_styles.dart';
 import 'package:smart_tourism/widget/Custom%20Material%20Button/custom_material_button.dart';
 import '../../Controller/Get_Home/master_controller.dart';
@@ -32,10 +33,9 @@ class HomeView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Discover',
-                    style: AppTextStyles.Head(context),
-                  ),
+                  Text('Discover',
+                      style: AppTextStyles.head(context)
+                          .copyWith(color: AppColors.teal)),
                   SizedBox(height: 15.h),
                   ContainerOPtionsSearch(),
                   SizedBox(height: 24.h),

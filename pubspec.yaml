@@ -89,6 +89,12 @@ flutter:
     - family: Mano
       fonts:
         - asset: assets/fonts/Mano/manolomono.otf
+    - family: Blaka
+      fonts:
+        - asset: assets/fonts/Blaka/Blaka-Regular.ttf   
+    - family: Oi
+      fonts:
+        - asset: assets/fonts/Oi/Oi-Regular.ttf
 
 flutter_launcher_icons:
   android: "launcher_icon"

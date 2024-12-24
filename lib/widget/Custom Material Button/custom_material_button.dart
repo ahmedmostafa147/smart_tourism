@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:smart_tourism/Core/theme/app_colors.dart';
+import 'package:smart_tourism/Core/theme/app_text_styles.dart';
 
 class CustomMaterialButton extends StatelessWidget {
   final String buttonText;
@@ -26,9 +28,8 @@ class CustomMaterialButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(10.0),
       ),
       child: Text(buttonText,
-          style: TextStyle(
-            fontSize: 16.sp,
-          )),
+          style: AppTextStyles.h1(context).copyWith(
+              fontFamily: AppTextStyles.rubik, color: AppColors.white)),
     );
   }
 }

@@ -54,7 +54,7 @@ class MayLikedListView extends StatelessWidget {
               SizedBox(width: 8.w),
               Text(
                 title,
-                style: AppTextStyles.Head(context).copyWith(fontSize: 18.sp),
+                style: AppTextStyles.head(context).copyWith(fontSize: 18.sp),
               ),
             ],
           ),

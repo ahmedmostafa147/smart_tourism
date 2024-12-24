@@ -12,6 +12,7 @@ class ThemeCubit extends Cubit<ThemeState> {
     _loadTheme();
   }
 
+
   void _loadTheme() {
     final isDark = _cache.getDarkMode();
     emit(state.copyWith(isDarkMode: isDark));
@@ -24,4 +25,3 @@ class ThemeCubit extends Cubit<ThemeState> {
   }
 }
 
-// theme_state.dart remains the same as before
