@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../Controller/Get_Home/restaurant_controller.dart';
 
 class RandomRestaurantsScreen extends StatelessWidget {
   final TextEditingController countryController = TextEditingController();

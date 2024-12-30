@@ -1,25 +1,65 @@
-// lib/injection_container.dart
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
-import 'package:smart_tourism/Core/local_cubit/language_cubit.dart';
-import 'package:smart_tourism/Core/network/network_info.dart';
-import 'package:smart_tourism/Core/utils/language_cache.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'View/auth/presentation/login/cubit/login_cubit.dart';
+import 'core/services/database_service.dart';
+
+import 'View/coumminty/presentation/chat/cubit/chats_cubit.dart';
+import 'core/services/firebase_auth_service.dart';
+import 'core/services/firebase_database_service.dart';
+import 'core/services/language_cache.dart';
 import 'core/theme/cubit/theme_cubit.dart';
+import 'core/lang/local_cubit/language_cubit.dart';
+
+import 'View/auth/data/repos/auth_repo_impl.dart';
+import 'View/auth/domain/repo/auth_repo.dart';
+import 'View/coumminty/data/repos/comunity_repo_impl.dart';
+import 'View/coumminty/domain/repo/comunity_repo.dart';
 
 final sl = GetIt.instance;
 
 Future<void> init() async {
-  // Cache
+  //! External Dependencies
   final sharedPreferences = await SharedPreferences.getInstance();
   sl.registerLazySingleton(() => sharedPreferences);
-  sl.registerLazySingleton(() => AppCache(sl()));
 
-  // Cubits
-  sl.registerFactory(() => ThemeCubit(sl()));
-  sl.registerFactory(() => LanguageCubit(sl()));
+  // تسجيل FirebaseAuth و FirebaseFirestore
+  sl.registerLazySingleton(() => FirebaseAuth.instance);
+  sl.registerLazySingleton(() => FirebaseFirestore.instance);
 
-  // Network
-  sl.registerLazySingleton(() => InternetConnectionChecker());
-  sl.registerLazySingleton<NetworkInfo>(() => NetworkInfoImpl(sl()));
+  //! Core
+  final appCache = AppCache();
+  await appCache.init();
+  sl.registerLazySingleton<AppCache>(() => appCache);
+
+  //! Services
+  sl.registerLazySingleton<FirebaseAuthService>(
+      () => FirebaseAuthService(sl<FirebaseAuth>()));
+
+  sl.registerLazySingleton<DatabaseService>(() => FirestoreDatabaseService());
+
+  //! Repositories
+  sl.registerLazySingleton<AuthRepo>(() => AuthRepoImpl(
+      firebaseAuthService: sl<FirebaseAuthService>(),
+      databaseService: sl<DatabaseService>()));
+
+  sl.registerLazySingleton<CommunityRepository>(() => CommunityRepositoryImpl(
+        sl<DatabaseService>(),
+        sl<FirebaseFirestore>(),
+      ));
+
+  //! Cubits/Blocs
+  sl.registerFactory(() => ThemeCubit(sl<AppCache>()));
+  sl.registerFactory(() => LanguageCubit(sl<AppCache>()));
+  sl.registerFactory(() => LoginCubit(sl<AuthRepo>()));
+
+  sl.registerFactory(() {
+    final currentUser = FirebaseAuth.instance.currentUser;
+    if (currentUser == null) throw Exception('User not authenticated');
+    return ChatsCubit(
+      sl<CommunityRepository>(),
+      currentUser.uid,
+    );
+  });
 }

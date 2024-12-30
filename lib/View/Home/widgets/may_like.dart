@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:smart_tourism/Core/theme/app_text_styles.dart';
+
+import '../../../Core/theme/app_text_styles.dart';
 
 class MayLikedListView extends StatelessWidget {
   const MayLikedListView({Key? key}) : super(key: key);
@@ -54,7 +55,7 @@ class MayLikedListView extends StatelessWidget {
               SizedBox(width: 8.w),
               Text(
                 title,
-                style: AppTextStyles.head(context).copyWith(fontSize: 18.sp),
+                style: AppTextStyles.head().copyWith(fontSize: 18.sp),
               ),
             ],
           ),

@@ -1,113 +1,99 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:smart_tourism/View/Search/result_search.dart';
-import 'package:smart_tourism/View/coumminty/community_home.dart';
-import '../../View/Home/home.dart';
+import 'package:smart_tourism/View/Favorite/favorite.dart';
+import 'package:smart_tourism/View/Profile/Information%20Screen.dart';
+import 'package:smart_tourism/View/Search/home_search.dart';
+import 'package:smart_tourism/View/coumminty/presentation/chat/view/chats_view.dart';
+import 'package:smart_tourism/View/coumminty/presentation/chat/widgets/available_user_view.dart';
+import 'package:smart_tourism/View/coumminty/presentation/community/view/community_view.dart';
+import '../../View/Plan/plan.dart';
 import '../../View/Splash/splash_screen.dart';
-import '../../View/Survey/result_survey.dart';
-import '../../View/Survey/survey.dart';
-import '../../widget/BottomNavigationBar/bottom_navigation_bar.dart';
+import '../../View/auth/presentation/register/view/register.dart';
+import '../../View/auth/presentation/login/view/login.dart';
+import '../../View/Home/home.dart';
+import '../../View/Search/result_search.dart';
+import '../../widget/bottom_navigation_bar.dart';
 
 class AppRouter {
-  static const String login = '/login';
-  static const String groups = '/groups';
+  // Constants for route paths
   static const String splash = "/";
   static const String register = "/register";
-  static const String bottomNaveBar = "/bottomNaveBar";
-  static const String profile = "/profile";
-  static const String settings = "/settings";
+  static const String login = "/login";
+  static const String bottomNavBar = "/bottomNavBar";
+  static const String home = "/home";
+  static const String searchView = "/search";
+  static const String resultSearch = "/resultSearch";
   static const String plan = "/plan";
-  static const String favorite = "/favorite";
-  static const String survey = "/survey";
-  static const String recommendation = "/recommendation";
-  static const String placeDetails = "/placeDetails";
-  static const String logout = "/logout";
-  static const String resultSearch = "/result_search";
-  static const String location = "/location";
-  static const String ProfilePage = "/profile_screen";
-  static const String chatScreen = "/chat_screen";
-  static const String home = '/home';
-  static const String community = '/community';
+  static const String favorites = "/favorites";
+  static const String profile = "/profile";
+  static const String community = "/community";
+  static const String chat = "/chat";
+  static const String group = "/group";
+  static const String avalibleUsers = "/avaliableUsers";
 
-  // تعريف الـ GoRouter
+  // GoRouter configuration
   static final GoRouter router = GoRouter(
     initialLocation: splash,
     routes: [
+      // Splash Screen
+      GoRoute(
+        path: splash,
+        builder: (context, state) => MyCustomSplashScreen(),
+      ),
+
+      // Auth Routes
+      GoRoute(
+        path: register,
+        builder: (context, state) => RegisterView(),
+      ),
+      GoRoute(
+        path: login,
+        builder: (context, state) => LoginView(),
+      ),
+
+      GoRoute(
+        path: bottomNavBar,
+        builder: (context, state) => const NavBar(),
+      ),
+// Main App Routes
       GoRoute(
         path: home,
         builder: (context, state) => const HomeView(),
       ),
       GoRoute(
-        path: splash,
-        builder: (context, state) => MyCustomSplashScreen(),
+        path: searchView,
+        builder: (context, state) => SearchView(),
+      ),
+      GoRoute(
+        path: plan,
+        builder: (context, state) => const Plan(),
+      ),
+      GoRoute(
+        path: favorites,
+        builder: (context, state) => FavoritesView(),
+      ),
+      GoRoute(
+        path: profile,
+        builder: (context, state) => Profile(),
+      ),
+      // Search Routes
+      GoRoute(
+        path: resultSearch,
+        builder: (context, state) => const ResultSearch(),
       ),
       GoRoute(
         path: community,
-        builder: (context, state) => CommunityHome(),
+        builder: (context, state) => CommunityView(),
       ),
-      // GoRoute(
-      //   path: register,
-      //   builder: (context, state) => RegisterView(),
-      // ),
+      GoRoute(
+        path: chat,
+        builder: (context, state) => ChatsView(),
+      ),
 
       GoRoute(
-        path: bottomNaveBar,
-        builder: (context, state) => const NavBar(),
+        path: avalibleUsers,
+        builder: (context, state) => AvailableUsersView(),
       ),
-      // GoRoute(
-      //   path: profile,
-      //   builder: (context, state) => Profile(),
-      // ),
-      GoRoute(path: resultSearch, builder: (context, state) => ResultSearch()),
-      // GoRoute(
-      //   path: plan,
-      //   builder: (context, state) => Plan(),
-      // ),
-      GoRoute(
-        path: survey,
-        builder: (context, state) => Survey(),
-      ),
-      // GoRoute(
-      //   path: logout,
-      //   builder: (context, state) => Logout(),
-      // ),
-      // GoRoute(
-      //   path: location,
-      //   builder: (context, state) => LocationView(),
-      // ),
-      // GoRoute(
-      //   path: ProfilePage,
-      //   builder: (context, state) => ProfilePage(),
-      // ),
-      // GoRoute(
-      //   path: ChatScreen,
-      //   builder: (context, state) => ChatScreen(),
-      // ),
-
-      // GoRoute(
-      //   path: RandomPlacesScreen,
-      //   builder: (context, state) => RandomPlacesScreen(),
-      // ),
-      // GoRoute(
-      //   path: RandomRestaurantsScreen,
-      //   builder: (context, state) => RandomRestaurantsScreen(),
-      // ),
-      // GoRoute(
-      //   path: RandomHotelsScreen,
-      //   builder: (context, state) => RandomHotelsScreen(),
-      // ),
-      // GoRoute(
-      //   path: LocalPlanScreen,
-      //   builder: (context, state) => LocalPlanScreen(),
-      // ),
-      // GoRoute(
-      //   path: AddToDoScreen,
-      //   builder: (context, state) => AddToDoScreen(),
-      // ),
-      // GoRoute(
-      //   path: TodoHome,
-      //   builder: (context, state) => TodoHome(),
-      // ),
     ],
     errorBuilder: (context, state) => Scaffold(
       body: Center(

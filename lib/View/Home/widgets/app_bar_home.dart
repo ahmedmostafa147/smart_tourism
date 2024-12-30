@@ -1,8 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:smart_tourism/Core/theme/app_colors.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../Core/theme/app_colors.dart';
+import '../../../Core/theme/app_text_styles.dart';
 import '../../../Core/utils/constants/images.dart';
+import '../../auth/presentation/login/cubit/login_cubit.dart';
 
 class CustomAppBarHome extends StatelessWidget implements PreferredSizeWidget {
   const CustomAppBarHome({Key? key}) : super(key: key);
@@ -13,6 +18,7 @@ class CustomAppBarHome extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      backgroundColor: AppColors.secondary,
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -25,14 +31,15 @@ class CustomAppBarHome extends StatelessWidget implements PreferredSizeWidget {
                   Assets.imagesMessages,
                   width: 20.h,
                   height: 20.w,
-                  color: Theme.of(context).colorScheme.onPrimary,
+                  color: AppColors.white,
                 ),
                 SizedBox(
                   width: 4.w,
                 ),
                 Text(
                   'AI Chat',
-                  style: TextStyle(fontSize: 16.sp),
+                  style: AppTextStyles.bodyLarge()
+                      .copyWith(color: AppColors.white),
                 ),
               ],
             ),
@@ -42,18 +49,21 @@ class CustomAppBarHome extends StatelessWidget implements PreferredSizeWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Icon(
+                const Icon(
                   Icons.pin_drop_outlined,
+                  color: AppColors.white,
                 ),
                 const SizedBox(
                   width: 2,
                 ),
                 Text(
                   'Egypt',
-                  style: TextStyle(fontSize: 16.sp),
+                  style: AppTextStyles.bodyLarge()
+                      .copyWith(color: AppColors.white),
                 ),
-                Icon(
+                const Icon(
                   Icons.keyboard_arrow_down,
+                  color: AppColors.white,
                 )
               ],
             ),
@@ -77,15 +87,13 @@ class CustomAppBarHome extends StatelessWidget implements PreferredSizeWidget {
                     ),
                   ),
                 ),
-                placeholder: (context, url) =>
-                    Center(child: CircularProgressIndicator()),
-                errorWidget: (context, url, error) => Image.asset(
-                  Assets.imagesCircleUser,
-                  fit: BoxFit.fill,
-                  width: 20.0,
-                  height: 20.0,
-                  alignment: Alignment.center,
-                  color: Theme.of(context).colorScheme.onPrimary,
+                placeholder: (context, url) => const Center(
+                  child: CircularProgressIndicator(),
+                ),
+                errorWidget: (context, url, error) => const Icon(
+                  Icons.person,
+                  size: 40,
+                  color: AppColors.white,
                 ),
               ),
             ),
@@ -94,9 +102,25 @@ class CustomAppBarHome extends StatelessWidget implements PreferredSizeWidget {
       ),
       actions: [
         IconButton(
-          onPressed: () {},
-          icon: Icon(
+          onPressed: () async {
+            // إظهار مؤشر تحميل أثناء عملية تسجيل الخروج
+            showDialog(
+              context: context,
+              barrierDismissible: false,
+              builder: (context) => const Center(
+                child: CircularProgressIndicator(),
+              ),
+            );
+
+            // تنفيذ عملية تسجيل الخروج
+            await context.read<LoginCubit>().logout();
+
+            // إعادة توجيه المستخدم إلى شاشة تسجيل الدخول
+            context.go('/login');
+          },
+          icon: const Icon(
             Icons.logout,
+            color: AppColors.white,
           ),
         )
       ],

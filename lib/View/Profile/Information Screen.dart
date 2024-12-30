@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:smart_tourism/Core/utils/constants/images.dart';
-import 'package:smart_tourism/View/Profile/widget/Row%20Options/row_options.dart';
-import 'package:smart_tourism/View/Profile/widget/Row%20user/row_user.dart';
+
+import '../../Core/utils/constants/images.dart';
+import 'widget/Row%20Options/row_options.dart';
+import 'widget/Row%20user/row_user.dart';
 
 class Profile extends StatelessWidget {
   @override

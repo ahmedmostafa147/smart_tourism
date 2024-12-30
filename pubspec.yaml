@@ -9,10 +9,8 @@ dependencies:
   # UI and Design Libraries
   flutter_screenutil: ^5.9.0 # مكتبة لضبط الأبعاد بناءً على حجم الشاشة
   cached_network_image: ^3.4.1 # لتحميل وعرض الصور من الإنترنت بكفاءة
-  flutter_markdown: ^0.7.2+1 # لعرض محتوى Markdown في التطبيق
-  flutter_localizations:
-    sdk: flutter # لدعم الترجمة واللغات المتعددة
-  
+  awesome_snackbar_content: ^0.1.4 # لعرض رسائل تنبيه جميلة
+
   # State Management
   flutter_bloc: ^8.1.3 # مكتبة إدارة الحالة باستخدام Bloc
   bloc: ^8.1.2 # مكتبة BloC الأساسية
@@ -22,13 +20,15 @@ dependencies:
   go_router: ^14.6.2 # مكتبة للتنقل بين الشاشات مع دعم مسارات مرنة
   
   # Localization
-  easy_localization: ^3.0.3 # لتسهيل الترجمة وإدارة اللغات المتعددة
-  
+  easy_localization: ^3.0.7 # لتسهيل الترجمة وإدارة اللغات المتعددة
+  flutter_localizations:
+    sdk: flutter
+
   # Storage
   shared_preferences: ^2.3.4 # لتخزين البيانات المحلية في SharedPreferences
 
   # Network and Internet
-  internet_connection_checker: ^1.0.0 # للتحقق من حالة الاتصال بالإنترنت
+  internet_connection_checker_plus: ^2.6.0 # للتحقق من حالة الاتصال بالإنترنت
 
   # Location and Maps
   geocoding: ^3.0.0 # لتحويل الإحداثيات الجغرافية إلى عناوين
@@ -50,6 +50,21 @@ dependencies:
   # Dependency Injection
   get_it: ^8.0.3 # لتسجيل الكائنات وحلول الـ Dependency Injection
   persistent_bottom_nav_bar: ^6.2.1
+
+  #firebase
+  firebase_auth: ^5.3.4
+  firebase_core: ^3.9.0
+  firebase_messaging: ^15.1.6
+  cloud_firestore: ^5.6.0
+  firebase_remote_config: ^5.2.0
+  firebase_storage: ^12.3.7
+  sign_in_with_apple: ^6.1.4
+  flutter_facebook_auth: ^6.0.4
+  google_sign_in: ^6.2.2
+ 
+  modal_progress_hud_nsn: ^0.5.1 # لعرض مؤشر التحميل على الشاشة
+  loading_animation_widget: ^1.3.0
+
 
 dev_dependencies:
   flutter_launcher_icons: ^0.14.2 # لإنشاء أيقونة التطبيق تلقائيًا

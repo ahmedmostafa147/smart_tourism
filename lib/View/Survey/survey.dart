@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../Controller/Survay/survay_controller.dart';
-import '../../widget/Custom%20Material%20Button/custom_material_button.dart';
+
+import '../../widget/custom_material_button.dart';
 
 class Survey extends StatefulWidget {
   @override

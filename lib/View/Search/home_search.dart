@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:smart_tourism/Core/router/app_router.dart';
 
-class HomeSearchScreen extends StatelessWidget {
-  const HomeSearchScreen({Key? key}) : super(key: key);
+class SearchView extends StatelessWidget {
+  const SearchView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

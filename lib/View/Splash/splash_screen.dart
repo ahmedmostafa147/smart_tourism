@@ -1,11 +1,11 @@
 import 'dart:async';
+
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import '../Auth/Login/login.dart';
+
 import '../../Core/utils/constants/images.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import '../../widget/BottomNavigationBar/bottom_navigation_bar.dart';
 
 class MyCustomSplashScreen extends StatefulWidget {
   @override
@@ -53,7 +53,18 @@ class _MyCustomSplashScreenState extends State<MyCustomSplashScreen>
   }
 
   Future<void> _checkLoginStatus() async {
-    context.go('/bottomNaveBar');
+    // تأخير بسيط لمحاكاة الـ Splash Screen
+    await Future.delayed(Duration(seconds: 2));
+
+    // التحقق من حالة تسجيل الدخول
+    final user = FirebaseAuth.instance.currentUser;
+    if (user != null) {
+      // المستخدم مسجل دخوله -> الانتقال إلى الصفحة الرئيسية
+      context.go('/bottomNavBar');
+    } else {
+      // المستخدم غير مسجل دخوله -> الانتقال إلى صفحة التسجيل
+      context.go('/login');
+    }
   }
 
   void _updateFontSize() {

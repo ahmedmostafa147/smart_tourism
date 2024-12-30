@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
-import 'app_theme_light.dart';
-import 'app_theme_dark.dart';
+import '../../injection_container.dart';
+import '../services/language_cache.dart';
+import 'app_theme_style.dart';
 
 class AppTheme {
-  static ThemeData light(String fontFamily) =>
-      AppThemeLight.buildTheme(fontFamily);
+  static ThemeData light(BuildContext context) {
+    final appCache = sl<AppCache>();
+    final languageCode = appCache.getLanguage();
+    return AppThemeLight.buildTheme(languageCode);
+  }
 
-  static ThemeData dark(String fontFamily) =>
-      AppThemeDark.buildTheme(fontFamily);
+  static ThemeData dark(BuildContext context) {
+    final appCache = sl<AppCache>();
+    final languageCode = appCache.getLanguage();
+    return AppThemeDark.buildTheme(languageCode);
+  }
 }

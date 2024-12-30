@@ -1,51 +1,72 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../Core/theme/app_colors.dart';
+import '../../../Core/theme/app_text_styles.dart';
 import '../../../Core/utils/constants/images.dart';
-
-class ContainerOPtionsSearch extends StatelessWidget {
-  const ContainerOPtionsSearch({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomOptionsWidget();
-  }
-}
+import '../../../widget/custom_material_button.dart';
 
 class CustomOptionsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(10)),
+        color: AppColors.secondary,
+      ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 10.w),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            CustomOption(
-                onTap: () {},
-                icon: ImageIcon(AssetImage(Assets.imagesRestaurant)),
-                label: 'Restaurant'),
-            CustomOption(
-                onTap: () {},
-                icon: ImageIcon(AssetImage(Assets.imagesBedAlt)),
-                label: 'Hotel'),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Text('Discover',
+                    style: AppTextStyles.head().copyWith(
+                        color: AppColors.white,
+                        fontFamily: AppTextStyles.mano)),
+              ],
+            ),
+            SizedBox(height: 15.h),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                CustomOption(
+                    onTap: () {},
+                    icon: ImageIcon(AssetImage(Assets.imagesRestaurant)),
+                    label: 'Restaurant'),
+                CustomOption(
+                    onTap: () {},
+                    icon: ImageIcon(AssetImage(Assets.imagesBedAlt)),
+                    label: 'Hotel'),
+              ],
+            ),
+            SizedBox(height: 15.h),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                CustomOption(
+                    onTap: () {},
+                    icon: ImageIcon(AssetImage(Assets.imagesBuilding)),
+                    label: 'Places'),
+                CustomOption(
+                    onTap: () {},
+                    icon: ImageIcon(AssetImage(Assets.imagesBallot)),
+                    label: 'To Do List'),
+              ],
+            ),
+            SizedBox(height: 15.h),
+            CustomMaterialButton(
+                buttonText: 'Join Our Community',
+                onPressed: () {
+                  context.push('/community');
+                }),
+            SizedBox(height: 15.h),
           ],
         ),
-        SizedBox(height: 15.h),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            CustomOption(
-                onTap: () {},
-                icon: ImageIcon(AssetImage(Assets.imagesBuilding)),
-                label: 'Places'),
-            CustomOption(
-                onTap: () {},
-                icon: ImageIcon(AssetImage(Assets.imagesBallot)),
-                label: 'To Do List'),
-          ],
-        ),
-      ],
+      ),
     );
   }
 }

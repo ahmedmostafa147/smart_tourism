@@ -1,27 +1,24 @@
-// lib/core/theme/cubit/theme_cubit.dart
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:smart_tourism/Core/utils/language_cache.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../services/language_cache.dart';
 
 part 'theme_state.dart';
 
-class ThemeCubit extends Cubit<ThemeState> {
-  final AppCache _cache;
+class ThemeCubit extends Cubit<ThemeMode> {
+  final AppCache appCache;
 
-  ThemeCubit(this._cache) : super(ThemeState.initial()) {
-    _loadTheme();
-  }
-
-
-  void _loadTheme() {
-    final isDark = _cache.getDarkMode();
-    emit(state.copyWith(isDarkMode: isDark));
-  }
+  ThemeCubit(this.appCache) : super(appCache.getThemeMode());
 
   void toggleTheme() {
-    final isDark = !state.isDarkMode;
-    _cache.setDarkMode(isDark);
-    emit(state.copyWith(isDarkMode: isDark));
+    final newThemeMode = state == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
+    emit(newThemeMode);
+    appCache.setThemeMode(newThemeMode);
+  }
+
+  void setSystemTheme() {
+    emit(ThemeMode.system);
+    appCache.setThemeMode(ThemeMode.system);
   }
 }
-
