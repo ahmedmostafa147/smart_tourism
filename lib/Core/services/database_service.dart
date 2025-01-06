@@ -1,33 +1,64 @@
+import 'package:dartz/dartz.dart';
+import 'package:smart_tourism/View/auth/domain/entites/auth_user_entites.dart';
+import 'package:smart_tourism/View/coumminty/data/model/message_model.dart';
+
+import '../../View/coumminty/domain/entities/message_entity.dart';
+import '../error/failures.dart';
 
 abstract class DatabaseService {
-  Future<void> addUserData({
-    required String path,
-    required Map<String, dynamic> data,
-  });
-
-  Future<void> updateUserData({
-    required String path,
-    required String uid,
-    required Map<String, dynamic> data,
-  });
-
-  Future<Map<String, dynamic>> getUserData({
+  Future<AuthUserEntites> loadUser({
     required String path,
     required String uid,
   });
 
-  Stream<List<Map<String, dynamic>>> getUsers({
+  Future<List<AuthUserEntites>> loadUsersWithoutChat({
     required String path,
-    Map<String, dynamic>? filters,
+    required String currentUserId,
   });
 
-  Future<void> deleteUserData({
-    required String path,
+  Stream<List<AuthUserEntites>> streamChatUsers({
     required String uid,
+    required String chatPath,
+    required String userPath,
   });
 
-  Future<void> createChat({
-    required String path,
-    required Map<String, dynamic> chat,
+  Future<void> sendMessage({
+    required String chatId,
+    required MessageModel message,
+    required String chatPath,
+    required String messagePath,
+  });
+
+  Stream<List<MessageEntity>> streamMessages({
+    required String chatId,
+    required String chatPath,
+    required String messagePath,
+    int? limit,
+    DateTime? startAfter,
+    bool descending = true,
+  });
+
+  Future<void> updateLastMessage({
+    required String chatId,
+    required String currentUserId,
+    required String receiverId,
+    required String chatPath,
+    required String message,
+    required DateTime timestamp,
+  });
+  Future<void> createChatIfNotExists({
+    required String chatId,
+    required String chatPath,
+    required List<String> participants,
+  });
+
+  Future<Map<String, dynamic>?> getLastMessage({
+    required String chatId,
+    required String chatPath,
+  });
+  Future<List<MessageEntity>> getInitialMessages({
+    required String chatId,
+    required String chatPath,
+    required String messagePath,
   });
 }

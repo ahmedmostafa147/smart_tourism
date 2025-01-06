@@ -1,70 +1,209 @@
+import 'dart:developer';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'database_service.dart';
+import 'package:smart_tourism/View/auth/data/model/auth_user_model.dart';
+import 'package:smart_tourism/View/coumminty/data/model/message_model.dart';
+import 'package:smart_tourism/View/coumminty/domain/entities/message_entity.dart';
+import 'package:smart_tourism/core/services/database_service.dart';
+
+import '../../View/auth/domain/entites/auth_user_entites.dart';
 
 class FirestoreDatabaseService implements DatabaseService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   @override
-  Future<void> addUserData({
-    required String path,
-    required Map<String, dynamic> data,
-  }) async {
-    final DocumentReference documentReference =
-        _firestore.collection(path).doc();
-    await documentReference.set(data);
-  }
-
-  @override
-  Future<void> updateUserData({
-    required String path,
-    required String uid,
-    required Map<String, dynamic> data,
-  }) async {
-    await _firestore.collection(path).doc(uid).update(data);
-  }
-
-  @override
-  Future<Map<String, dynamic>> getUserData({
+  Future<AuthUserEntites> loadUser({
     required String path,
     required String uid,
   }) async {
-    final DocumentSnapshot documentSnapshot =
-        await _firestore.collection(path).doc(uid).get();
-    return documentSnapshot.data() as Map<String, dynamic>;
-  }
+    final userDoc = await _firestore.collection(path).doc(uid).get();
 
-  @override
-  Stream<List<Map<String, dynamic>>> getUsers({
-    required String path,
-    Map<String, dynamic>? filters,
-  }) {
-    Query query = _firestore.collection(path);
-    if (filters != null) {
-      filters.forEach((key, value) {
-        query = query.where(key, isEqualTo: value);
-      });
+    if (!userDoc.exists) {
+      throw Exception('User not found');
     }
-    return query.snapshots().map((QuerySnapshot querySnapshot) {
-      return querySnapshot.docs
-          .map((QueryDocumentSnapshot queryDocumentSnapshot) =>
-              queryDocumentSnapshot.data() as Map<String, dynamic>)
+
+    final userData = userDoc.data() as Map<String, dynamic>;
+    return AuthUserModel.fromJson(userData);
+  }
+
+  @override
+  Future<List<AuthUserEntites>> loadUsersWithoutChat({
+    required String path,
+    required String currentUserId,
+  }) async {
+    try {
+      final allUsersSnapshot = await _firestore.collection(path).get();
+      final allUsers = allUsersSnapshot.docs
+          .map((doc) => AuthUserModel.fromJson(doc.data()))
+          .where((user) => user.uId != currentUserId)
           .toList();
+
+      final chatsSnapshot = await _firestore
+          .collection('chats')
+          .where('participants', arrayContains: currentUserId)
+          .get();
+
+      final usersWithChat = chatsSnapshot.docs
+          .map((doc) => (doc.data())['participants'] as List<dynamic>)
+          .expand((participants) => participants)
+          .toSet();
+
+      return allUsers
+          .where((user) => !usersWithChat.contains(user.uId))
+          .toList();
+    } catch (e) {
+      throw Exception('Failed to load users without chat: $e');
+    }
+  }
+
+  @override
+  Stream<List<AuthUserEntites>> streamChatUsers({
+    required String uid,
+    required String chatPath,
+    required String userPath,
+  }) {
+    return _firestore
+        .collection(chatPath)
+        .where('participants', arrayContains: uid)
+        .snapshots()
+        .asyncMap((chatSnapshot) async {
+      try {
+        if (chatSnapshot.docs.isEmpty) return [];
+
+        Set<String> participantIds = chatSnapshot.docs.expand((doc) {
+          List<String> participants =
+              List<String>.from(doc.data()['participants']);
+          participants.remove(uid);
+          return participants;
+        }).toSet();
+
+        if (participantIds.isEmpty) return [];
+
+        final usersSnapshot = await _firestore
+            .collection(userPath)
+            .where('uId', whereIn: participantIds.toList())
+            .get();
+
+        return usersSnapshot.docs
+            .map((doc) => AuthUserModel.fromJson(doc.data()))
+            .toList();
+      } catch (e) {
+        log("Error in streamChatUsers (Data Source): $e");
+        return [];
+      }
     });
   }
 
   @override
-  Future<void> deleteUserData({
-    required String path,
-    required String uid,
+  Future<void> createChatIfNotExists({
+    required String chatId,
+    required String chatPath,
+    required List<String> participants,
   }) async {
-    await _firestore.collection(path).doc(uid).delete();
+    final chatDoc = _firestore.collection(chatPath).doc(chatId);
+    final chatSnapshot = await chatDoc.get();
+
+    if (!chatSnapshot.exists) {
+      await chatDoc.set({
+        'participants': participants,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+    }
   }
 
   @override
-  Future<DocumentReference> createChat({
-    required String path,
-    required Map<String, dynamic> chat,
+  Future<void> sendMessage({
+    required String chatId,
+    required MessageModel message,
+    required String chatPath,
+    required String messagePath,
   }) async {
-    return await _firestore.collection(path).add(chat);
+    await _firestore
+        .collection(chatPath)
+        .doc(chatId)
+        .collection(messagePath)
+        .doc(message.id)
+        .set(message.toMap());
+    ;
+  }
+
+  @override
+  Stream<List<MessageEntity>> streamMessages({
+    required String chatId,
+    required String chatPath,
+    required String messagePath,
+    int? limit,
+    DateTime? startAfter,
+    bool descending = true,
+  }) {
+    var query = _firestore
+        .collection(chatPath)
+        .doc(chatId)
+        .collection(messagePath)
+        .orderBy('timestamp', descending: descending);
+
+    if (limit != null) {
+      query = query.limit(limit);
+    }
+
+    if (startAfter != null) {
+      query = query.startAfter([startAfter.millisecondsSinceEpoch]);
+    }
+
+    return query.snapshots().map((snapshot) =>
+        snapshot.docs.map((doc) => MessageModel.fromJson(doc.data())).toList());
+  }
+
+  @override
+  Future<void> updateLastMessage({
+    required String chatId,
+    required String currentUserId,
+    required String receiverId,
+    required String chatPath,
+    required String message,
+    required DateTime timestamp,
+  }) async {
+    final lastMessageData = {
+      "lastMessage": {
+        "content": message,
+        "timestamp": timestamp.millisecondsSinceEpoch,
+        "senderId": currentUserId,
+        "receiverId": receiverId,
+      },
+    };
+    await _firestore
+        .collection(
+          chatPath,
+        )
+        .doc(chatId)
+        .update(lastMessageData);
+  }
+
+  @override
+  Future<Map<String, dynamic>?> getLastMessage({
+    required String chatId,
+    required String chatPath,
+  }) async {
+    final chatDoc = await _firestore.collection(chatPath).doc(chatId).get();
+    return chatDoc.data()?['lastMessage'] as Map<String, dynamic>?;
+  }
+
+  @override
+  Future<List<MessageEntity>> getInitialMessages({
+    required String chatId,
+    required String chatPath,
+    required String messagePath,
+  }) async {
+    final snapshot = await _firestore
+        .collection(chatPath)
+        .doc(chatId)
+        .collection(messagePath)
+        .orderBy('timestamp', descending: true)
+        .limit(20) // عدد الرسائل اللي هتتجيبها
+        .get();
+
+    return snapshot.docs
+        .map((doc) => MessageModel.fromJson(doc.data()))
+        .toList();
   }
 }

@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'View/auth/presentation/login/cubit/login_cubit.dart';
+import 'View/coumminty/presentation/messages/cubit/messages_cubit.dart';
 import 'core/services/database_service.dart';
 
 import 'View/coumminty/presentation/chat/cubit/chats_cubit.dart';
@@ -24,7 +25,6 @@ Future<void> init() async {
   final sharedPreferences = await SharedPreferences.getInstance();
   sl.registerLazySingleton(() => sharedPreferences);
 
-  // تسجيل FirebaseAuth و FirebaseFirestore
   sl.registerLazySingleton(() => FirebaseAuth.instance);
   sl.registerLazySingleton(() => FirebaseFirestore.instance);
 
@@ -34,20 +34,17 @@ Future<void> init() async {
   sl.registerLazySingleton<AppCache>(() => appCache);
 
   //! Services
-  sl.registerLazySingleton<FirebaseAuthService>(
-      () => FirebaseAuthService(sl<FirebaseAuth>()));
-
   sl.registerLazySingleton<DatabaseService>(() => FirestoreDatabaseService());
+  sl.registerLazySingleton<FirebaseAuthService>(
+      () => FirebaseAuthService(FirebaseAuth.instance));
 
   //! Repositories
   sl.registerLazySingleton<AuthRepo>(() => AuthRepoImpl(
       firebaseAuthService: sl<FirebaseAuthService>(),
       databaseService: sl<DatabaseService>()));
 
-  sl.registerLazySingleton<CommunityRepository>(() => CommunityRepositoryImpl(
-        sl<DatabaseService>(),
-        sl<FirebaseFirestore>(),
-      ));
+  sl.registerLazySingleton<CommunityRepository>(
+      () => ComunityRepoImpl(sl<DatabaseService>()));
 
   //! Cubits/Blocs
   sl.registerFactory(() => ThemeCubit(sl<AppCache>()));
@@ -55,11 +52,17 @@ Future<void> init() async {
   sl.registerFactory(() => LoginCubit(sl<AuthRepo>()));
 
   sl.registerFactory(() {
-    final currentUser = FirebaseAuth.instance.currentUser;
-    if (currentUser == null) throw Exception('User not authenticated');
-    return ChatsCubit(
+    return ChatCubit(
       sl<CommunityRepository>(),
-      currentUser.uid,
+      sl<FirebaseAuthService>(),
     );
   });
+
+  sl.registerFactoryParam<MessagesCubit, String, void>(
+    (receiverId, _) => MessagesCubit(
+      communityRepository: sl<CommunityRepository>(),
+      firebaseAuthService: sl<FirebaseAuthService>(),
+      receiverId: receiverId,
+    ),
+  );
 }

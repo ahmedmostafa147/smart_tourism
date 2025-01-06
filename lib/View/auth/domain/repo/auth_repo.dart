@@ -15,9 +15,10 @@ abstract class AuthRepo {
   Future<Either<Failure, AuthUserEntites>> loginWithGoogle();
   Future<Either<Failure, AuthUserEntites>> loginWithFacebook();
 
-  Future<void> addUserData({
-    required AuthUserEntites user, required String path
-  });
+  Future<void> addUserData(
+      {required AuthUserEntites user, required String path});
 
   Future<Either<Failure, void>> logout();
+
+  Future<Either<Failure, AuthUserEntites>> getCurrentUser();
 }

@@ -3,8 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:smart_tourism/View/Favorite/favorite.dart';
 import 'package:smart_tourism/View/Profile/Information%20Screen.dart';
 import 'package:smart_tourism/View/Search/home_search.dart';
+import 'package:smart_tourism/View/auth/domain/entites/auth_user_entites.dart';
 import 'package:smart_tourism/View/coumminty/presentation/chat/view/chats_view.dart';
-import 'package:smart_tourism/View/coumminty/presentation/chat/widgets/available_user_view.dart';
 import 'package:smart_tourism/View/coumminty/presentation/community/view/community_view.dart';
 import '../../View/Plan/plan.dart';
 import '../../View/Splash/splash_screen.dart';
@@ -12,6 +12,8 @@ import '../../View/auth/presentation/register/view/register.dart';
 import '../../View/auth/presentation/login/view/login.dart';
 import '../../View/Home/home.dart';
 import '../../View/Search/result_search.dart';
+import '../../View/coumminty/presentation/all_user_avaliable/view/all_user_available_view.dart';
+import '../../View/coumminty/presentation/messages/view/messages.dart';
 import '../../widget/bottom_navigation_bar.dart';
 
 class AppRouter {
@@ -29,7 +31,9 @@ class AppRouter {
   static const String community = "/community";
   static const String chat = "/chat";
   static const String group = "/group";
-  static const String avalibleUsers = "/avaliableUsers";
+  static const String messages = "/messages";
+  static const String allUserAvailable = "/allUserAvailable";
+  static const String messagesView = "/messagesView";
 
   // GoRouter configuration
   static final GoRouter router = GoRouter(
@@ -89,10 +93,16 @@ class AppRouter {
         path: chat,
         builder: (context, state) => ChatsView(),
       ),
-
       GoRoute(
-        path: avalibleUsers,
-        builder: (context, state) => AvailableUsersView(),
+        path: allUserAvailable,
+        builder: (context, state) => AllUserAvailableView(),
+      ),
+      GoRoute(
+        path: '/messagesView',
+        builder: (context, state) {
+          final user = state.extra as AuthUserEntites?;
+          return MessagesView(user: user!);
+        },
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

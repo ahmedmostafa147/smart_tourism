@@ -66,15 +66,15 @@ class AppCache {
     }
   }
 
- String getLanguage() {
-  if (_preferences == null) {
-    throw CacheException(message: "AppCache not initialized.");
+  String getLanguage() {
+    if (_preferences == null) {
+      throw CacheException(message: "AppCache not initialized.");
+    }
+    try {
+      final savedLanguage = _preferences!.getString(LANGUAGE_KEY);
+      return savedLanguage ?? 'en'; // Default to 'en' if no language is saved
+    } catch (e) {
+      return 'en';
+    }
   }
-  try {
-    final savedLanguage = _preferences!.getString(LANGUAGE_KEY);
-    return savedLanguage ?? 'en'; // Default to 'en' if no language is saved
-  } catch (e) {
-    return 'en';
-  }
-}
 }

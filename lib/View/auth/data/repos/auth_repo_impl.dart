@@ -137,4 +137,18 @@ class AuthRepoImpl extends AuthRepo {
       return left(ServerFailure(e.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, AuthUserEntites>> getCurrentUser() async {
+    try {
+      var user = await firebaseAuthService.getCurrentUser();
+      return right(AuthUserModel.fromFirebaseUser(user!));
+    } on CustomException catch (e) {
+      return left(ServerFailure(e.message));
+    } catch (e) {
+      log("AuthRepoImpl.getCurrentUser: ${e.toString()}");
+      return left(ServerFailure(
+          "An error occurred while processing the request. please try again later."));
+    }
+  }
 }

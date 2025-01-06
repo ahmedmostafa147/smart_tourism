@@ -1,9 +1,13 @@
 // lib/View/community/presentation/screens/community_view.dart
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar/persistent_bottom_nav_bar.dart';
+import 'package:smart_tourism/View/coumminty/presentation/chat/cubit/chats_cubit.dart';
 
 import '../../../../../Core/utils/constants/images.dart';
+import '../../../../../injection_container.dart';
+import '../../all_user_avaliable/view/all_user_available_view.dart';
 import '../../chat/view/chats_view.dart';
 
 class CommunityView extends StatefulWidget {
@@ -17,7 +21,7 @@ class CommunityView extends StatefulWidget {
 
 class _CommunityViewState extends State<CommunityView> {
   PersistentTabController? _controller;
-  bool _isSearching = false;
+
   final TextEditingController _searchController = TextEditingController();
 
   @override
@@ -33,9 +37,15 @@ class _CommunityViewState extends State<CommunityView> {
   }
 
   List<Widget> _buildScreens() => [
-        const ChatsView(),
-        const ChatsView(),
-        const ChatsView(),
+        BlocProvider(
+          create: (context) => sl<ChatCubit>(),
+          child: const ChatsView(),
+        ),
+        BlocProvider(
+          create: (context) => sl<ChatCubit>(),
+          child: const ChatsView(),
+        ),
+        AllUserAvailableView()
       ];
 
   List<PersistentBottomNavBarItem> _navBarsItems() => [
@@ -75,53 +85,22 @@ class _CommunityViewState extends State<CommunityView> {
         ),
       ];
 
-  void _startSearch() {
-    setState(() {
-      _isSearching = true;
-    });
-  }
-
-  void _stopSearch() {
-    setState(() {
-      _isSearching = false;
-      _searchController.clear();
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: _isSearching
-            ? TextField(
-                controller: _searchController,
-                decoration: const InputDecoration(
-                  hintText: 'Search...',
-                ),
-              )
-            : const Text("Community"),
-        actions: [
-          _isSearching
-              ? IconButton(
-                  icon: const Icon(Icons.close),
-                  onPressed: _stopSearch,
-                )
-              : IconButton(
-                  icon: const Icon(Icons.search),
-                  onPressed: _startSearch,
-                ),
-        ],
-      ),
-      body: PersistentTabView(
-        context,
-        controller: _controller,
-        screens: _buildScreens(),
-        items: _navBarsItems(),
-        navBarHeight: 60.h,
-        bottomScreenMargin: 60.h,
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        navBarStyle: NavBarStyle.style9,
-      ),
-    );
+    return WillPopScope.new(
+        onWillPop: () async {
+          Navigator.pop(context);
+          return true;
+        },
+        child: PersistentTabView(
+          context,
+          controller: _controller,
+          screens: _buildScreens(),
+          items: _navBarsItems(),
+          navBarHeight: 60.h,
+          bottomScreenMargin: 60.h,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          navBarStyle: NavBarStyle.style9,
+        ));
   }
 }

@@ -14,7 +14,7 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => sl.get<LoginCubit>(), // Use dependency injection
+      create: (context) => sl.get<LoginCubit>(),
       child: Scaffold(
         appBar: CustomAppBarHome(),
         body: SingleChildScrollView(

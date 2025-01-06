@@ -22,6 +22,10 @@ class FirebaseAuthService {
     }
   }
 
+  User? getCurrentUser() {
+    return _firebaseAuth.currentUser;
+  }
+
   Future<User> registerWithEmailAndPassword({
     required String email,
     required String password,

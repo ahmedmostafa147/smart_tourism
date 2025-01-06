@@ -74,30 +74,13 @@ class CustomAppBarHome extends StatelessWidget implements PreferredSizeWidget {
               borderRadius: const BorderRadius.all(
                 Radius.circular(10),
               ),
-              child: CachedNetworkImage(
-                imageUrl: "",
-                imageBuilder: (context, imageProvider) => Container(
-                  width: 40.0,
-                  height: 40.0,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    image: DecorationImage(
-                      image: imageProvider,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
-                placeholder: (context, url) => const Center(
-                  child: CircularProgressIndicator(),
-                ),
-                errorWidget: (context, url, error) => const Icon(
-                  Icons.person,
-                  size: 40,
-                  color: AppColors.white,
-                ),
+              child: const Icon(
+                Icons.person,
+                size: 40,
+                color: AppColors.white,
               ),
             ),
-          )
+          ),
         ],
       ),
       actions: [

@@ -1,28 +1,41 @@
-import '../../domain/entities/chat_entity.dart';
+class ChatModel {
+  final String chatId;
+  final String user1Id;
+  final String user2Id;
+  final DateTime createdAt;
+  final DateTime? updatedAt;
+  final Map<String, dynamic>? lastMessage;
 
-class ChatModel extends ChatEntity {
   ChatModel({
-    required super.id,
-    required super.userId1,
-    required super.userId2,
-    required super.createdAt,
+    required this.chatId,
+    required this.user1Id,
+    required this.user2Id,
+    required this.createdAt,
+    this.updatedAt,
+    this.lastMessage,
   });
 
   factory ChatModel.fromMap(Map<String, dynamic> map) {
     return ChatModel(
-      id: map['id'],
-      userId1: map['userId1'],
-      userId2: map['userId2'],
-      createdAt: map['createdAt'].toDate(),
+      chatId: map['chatId'],
+      user1Id: map['user1Id'],
+      user2Id: map['user2Id'],
+      createdAt: DateTime.fromMillisecondsSinceEpoch(map['createdAt']),
+      updatedAt: map['updatedAt'] != null
+          ? DateTime.fromMillisecondsSinceEpoch(map['updatedAt'])
+          : null,
+      lastMessage: map['lastMessage'],
     );
   }
 
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
-      'userId1': userId1,
-      'userId2': userId2,
-      'createdAt': createdAt,
+      'chatId': chatId,
+      'user1Id': user1Id,
+      'user2Id': user2Id,
+      'createdAt': createdAt.millisecondsSinceEpoch,
+      'updatedAt': updatedAt?.millisecondsSinceEpoch,
+      'lastMessage': lastMessage,
     };
   }
 }
