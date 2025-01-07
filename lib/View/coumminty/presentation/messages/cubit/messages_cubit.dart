@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:smart_tourism/View/coumminty/domain/repo/comunity_repo.dart';
 import 'package:smart_tourism/core/services/firebase_auth_service.dart';
@@ -16,7 +17,7 @@ class MessagesCubit extends Cubit<MessagesState> {
   late final String currentUserId;
   StreamSubscription? _messagesSubscription;
   List<MessageEntity> _pendingMessages = [];
-
+  final ScrollController scrollController = ScrollController();
   MessagesCubit({
     required this.communityRepository,
     required String receiverId,
@@ -37,6 +38,29 @@ class MessagesCubit extends Cubit<MessagesState> {
     } catch (e) {
       emit(MessagesError("Failed to load initial messages: $e"));
     }
+  }
+
+  Future<void> loadMoreMessages() async {
+    final currentState = state as MessagesLoaded;
+
+    emit(MessagesLoadingMore());
+
+    try {
+      final moreMessages = await communityRepository.getInitialMessages(
+        chatId: chatRoomId,
+      );
+
+      emit(MessagesLoaded([...currentState.messages, ...moreMessages]));
+    } catch (e) {
+      emit(MessagesError("Failed to load more messages: $e"));
+    }
+  }
+
+  Future<void> markMessagesAsRead() async {
+    await communityRepository.resetUnreadMessagesCount(
+      chatId: chatRoomId,
+      userId: currentUserId,
+    );
   }
 
   void _subscribeToMessages() {
@@ -62,12 +86,13 @@ class MessagesCubit extends Cubit<MessagesState> {
   Future<void> loadMessages() async {
     emit(MessagesLoading());
 
+    await markMessagesAsRead();
+
     try {
       _messagesSubscription =
           communityRepository.getMessages(chatId: chatRoomId).listen(
         (result) {
           if (!isClosed) {
-            // تأكد أن الـ Cubit لسه مش معمول له close
             result.fold(
               (failure) => emit(MessagesError(failure.message)),
               (messages) => emit(MessagesLoaded(messages)),
@@ -76,14 +101,12 @@ class MessagesCubit extends Cubit<MessagesState> {
         },
         onError: (error) {
           if (!isClosed) {
-            // تأكد أن الـ Cubit لسه مش معمول له close
             emit(MessagesError("Failed to load messages: $error"));
           }
         },
       );
     } catch (e) {
       if (!isClosed) {
-        // تأكد أن الـ Cubit لسه مش معمول له close
         emit(MessagesError("Failed to load messages: $e"));
       }
     }
@@ -93,6 +116,8 @@ class MessagesCubit extends Cubit<MessagesState> {
     required String content,
     required String receiverId,
   }) async {
+    if (isClosed) return;
+
     final now = DateTime.now();
     final message = MessageModel(
       id: now.millisecondsSinceEpoch.toString(),
@@ -100,13 +125,14 @@ class MessagesCubit extends Cubit<MessagesState> {
       senderId: currentUserId,
       receiverId: receiverId,
       timestamp: now,
-      status: MessageStatus.sending, // حالة الرسالة (إرسال)
+      status: MessageStatus.sending,
     );
 
-    // إضافة الرسالة المؤقتة
     _pendingMessages.add(message);
-    emit(MessagesLoaded(
-        [..._pendingMessages, ...(state as MessagesLoaded).messages]));
+    if (!isClosed) {
+      emit(MessagesLoaded(
+          [..._pendingMessages, ...(state as MessagesLoaded).messages]));
+    }
 
     try {
       await communityRepository.sendMessage(
@@ -123,22 +149,31 @@ class MessagesCubit extends Cubit<MessagesState> {
         timestamp: now,
       );
 
-      // تحديث حالة الرسالة بعد الإرسال
+      await communityRepository.updateUnreadMessagesCount(
+        chatId: chatRoomId,
+        userId: receiverId,
+        increment: true,
+      );
+
       _pendingMessages.remove(message);
-      emit(MessagesLoaded(
-          [..._pendingMessages, ...(state as MessagesLoaded).messages]));
+      if (!isClosed) {
+        emit(MessagesLoaded(
+            [..._pendingMessages, ...(state as MessagesLoaded).messages]));
+      }
     } catch (e) {
-      // تحديث حالة الرسالة في حالة الفشل
       _pendingMessages.remove(message);
-      message.status = MessageStatus.failed; // حالة الرسالة (فشل)
-      emit(MessagesLoaded(
-          [..._pendingMessages, ...(state as MessagesLoaded).messages]));
+      message.status = MessageStatus.failed;
+      if (!isClosed) {
+        emit(MessagesLoaded(
+            [..._pendingMessages, ...(state as MessagesLoaded).messages]));
+      }
     }
   }
 
   @override
   Future<void> close() {
     _messagesSubscription?.cancel();
+    scrollController.dispose();
     return super.close();
   }
 }

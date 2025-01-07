@@ -61,4 +61,28 @@ abstract class DatabaseService {
     required String chatPath,
     required String messagePath,
   });
+  Future<void> updateUnreadMessagesCount({
+    required String chatId,
+    required String userId,
+    required String chatPath,
+    bool increment = true,
+  });
+  Future<void> resetUnreadMessagesCount({
+    required String chatId,
+    required String userId,
+    required String chatPath,
+  });
+
+  Stream<Map<String, bool>> streamTypingStatus({
+    required String chatId,
+    required String chatPath,
+  });
+
+  Stream<Map<String, bool>> streamOnlineStatus({
+    required String chatId,
+    required String chatPath,
+  });
+
+  Future<int> getUnreadMessagesCount(
+      {required String chatId, required String chatPath, required String uid});
 }

@@ -44,4 +44,17 @@ abstract class CommunityRepository {
   });
 
   String getChatRoomId(String currentUserId, String receiverId);
+
+  Future<void> updateUnreadMessagesCount({
+    required String chatId,
+    required String userId,
+    bool increment = true,
+  });
+
+  Future<void> resetUnreadMessagesCount({
+    required String chatId,
+    required String userId,
+  });
+  Future<int> getUnreadMessagesCount(
+      {required String chatId, required String uid});
 }

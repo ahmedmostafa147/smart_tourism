@@ -199,11 +199,90 @@ class FirestoreDatabaseService implements DatabaseService {
         .doc(chatId)
         .collection(messagePath)
         .orderBy('timestamp', descending: true)
-        .limit(20) // عدد الرسائل اللي هتتجيبها
+        .limit(20)
         .get();
 
     return snapshot.docs
         .map((doc) => MessageModel.fromJson(doc.data()))
         .toList();
+  }
+
+  @override
+  Future<void> updateUnreadMessagesCount({
+    required String chatId,
+    required String userId,
+    required String chatPath,
+    bool increment = true,
+  }) async {
+    final chatDoc = _firestore.collection(chatPath).doc(chatId);
+
+    await _firestore.runTransaction((transaction) async {
+      final snapshot = await transaction.get(chatDoc);
+      final data = snapshot.data() as Map<String, dynamic>;
+      final currentCount = data['unreadMessagesCount']?[userId] ?? 0;
+
+      transaction.update(chatDoc, {
+        'unreadMessagesCount.$userId': increment
+            ? currentCount + 1
+            : (currentCount - 1).clamp(0, double.infinity),
+      });
+    });
+  }
+
+  @override
+  Future<void> resetUnreadMessagesCount({
+    required String chatId,
+    required String userId,
+    required String chatPath,
+  }) async {
+    final chatDoc = _firestore.collection(chatPath).doc(chatId);
+    await chatDoc.update({
+      'unreadMessagesCount.$userId': 0,
+    });
+  }
+
+  @override
+  Stream<Map<String, bool>> streamTypingStatus({
+    required String chatId,
+    required String chatPath,
+  }) {
+    return _firestore
+        .collection(chatPath)
+        .doc(chatId)
+        .snapshots()
+        .map((snapshot) {
+      final typingStatus =
+          snapshot.data()?['typingStatus'] as Map<String, dynamic>?;
+
+      return typingStatus?.map((key, value) => MapEntry(key, value as bool)) ??
+          {};
+    });
+  }
+
+  @override
+  Stream<Map<String, bool>> streamOnlineStatus({
+    required String chatId,
+    required String chatPath,
+  }) {
+    return _firestore
+        .collection(chatPath)
+        .doc(chatId)
+        .snapshots()
+        .map((snapshot) {
+      final onlineStatus =
+          snapshot.data()?['onlineStatus'] as Map<String, dynamic>?;
+
+      return onlineStatus?.map((key, value) => MapEntry(key, value as bool)) ??
+          {};
+    });
+  }
+
+  Future<int> getUnreadMessagesCount(
+      {required String chatId,
+      required String chatPath,
+      required String uid}) async {
+    final chatDoc = await _firestore.collection(chatPath).doc(chatId).get();
+    final data = chatDoc.data() as Map<String, dynamic>;
+    return data['unreadMessagesCount']?[uid] ?? 0;
   }
 }

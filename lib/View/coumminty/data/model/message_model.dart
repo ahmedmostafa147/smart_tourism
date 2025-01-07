@@ -1,18 +1,20 @@
 import '../../domain/entities/message_entity.dart';
 
-enum MessageStatus { sending, sent, failed }
+enum MessageStatus { sending, sent, delivered, read, failed, deleted, edited }
 
 class MessageModel extends MessageEntity {
+  MessageStatus status;
+
   MessageModel({
     required String id,
     required String content,
     required String senderId,
     required String receiverId,
     required DateTime timestamp,
-    this.status = MessageStatus.sent,
+    this.status = MessageStatus.sending,
     bool isRead = false,
-    String? replyTo,
     MessageType type = MessageType.text,
+    int unreadCount = 0,
   }) : super(
           id: id,
           content: content,
@@ -20,10 +22,9 @@ class MessageModel extends MessageEntity {
           receiverId: receiverId,
           timestamp: timestamp,
           isRead: isRead,
-          replyTo: replyTo,
           type: type,
+          unreadCount: unreadCount,
         );
-  late final MessageStatus status;
 
   factory MessageModel.fromJson(Map<String, dynamic> json) {
     return MessageModel(
@@ -35,26 +36,16 @@ class MessageModel extends MessageEntity {
           ? DateTime.fromMillisecondsSinceEpoch(json['timestamp'])
           : DateTime.now(),
       isRead: json['isRead'] ?? false,
-      replyTo: json['replyTo'],
       type: MessageType.values.firstWhere(
         (e) => e.toString() == json['type'],
         orElse: () => MessageType.text,
       ),
+      unreadCount: json['unreadCount'] ?? 0,
+      status: MessageStatus.values.firstWhere(
+        (e) => e.toString() == json['status'],
+        orElse: () => MessageStatus.sent,
+      ),
     );
-  }
-
-  // تحسين التحويل إلى JSON
-  Map<String, dynamic> toMap() {
-    return {
-      'id': id,
-      'content': content,
-      'senderId': senderId,
-      'receiverId': receiverId,
-      'timestamp': timestamp.millisecondsSinceEpoch,
-      'isRead': isRead,
-      'replyTo': replyTo,
-      'type': type.toString(),
-    };
   }
 
   factory MessageModel.fromMap(Map<String, dynamic> map) {
@@ -67,11 +58,29 @@ class MessageModel extends MessageEntity {
           ? DateTime.fromMillisecondsSinceEpoch(map['timestamp'])
           : DateTime.now(),
       isRead: map['isRead'] ?? false,
-      replyTo: map['replyTo'],
       type: MessageType.values.firstWhere(
         (e) => e.toString() == map['type'],
         orElse: () => MessageType.text,
       ),
+      unreadCount: map['unreadCount'] ?? 0,
+      status: MessageStatus.values.firstWhere(
+        (e) => e.toString() == map['status'],
+        orElse: () => MessageStatus.sent,
+      ),
     );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'content': content,
+      'senderId': senderId,
+      'receiverId': receiverId,
+      'timestamp': timestamp.millisecondsSinceEpoch,
+      'isRead': isRead,
+      'type': type.toString(),
+      'unreadCount': unreadCount,
+      'status': status.toString(),
+    };
   }
 }

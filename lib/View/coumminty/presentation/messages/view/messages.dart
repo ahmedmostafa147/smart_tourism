@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:smart_tourism/View/auth/domain/entites/auth_user_entites.dart';
-import 'package:smart_tourism/View/coumminty/domain/entities/message_entity.dart';
 import 'package:smart_tourism/View/coumminty/presentation/messages/cubit/messages_cubit.dart';
 import 'package:smart_tourism/View/coumminty/presentation/widgets/chat_bubble.dart';
+import 'package:smart_tourism/core/services/firebase_auth_service.dart';
 import 'package:smart_tourism/injection_container.dart';
 
-import '../../../../../core/services/firebase_auth_service.dart';
-
-class MessagesView extends StatefulWidget {
+class MessagesView extends StatelessWidget {
   final AuthUserEntites user;
 
   const MessagesView({
@@ -17,33 +15,27 @@ class MessagesView extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  State<MessagesView> createState() => _MessagesViewState();
-}
-
-class _MessagesViewState extends State<MessagesView> {
-  @override
   Widget build(BuildContext context) {
     final messageController = TextEditingController();
     final currentUserId = sl<FirebaseAuthService>().getCurrentUser()!.uid;
 
     return BlocProvider(
       create: (context) => sl<MessagesCubit>(
-        param1: widget.user.uId,
+        param1: user.uId,
       )..loadMessages(),
       child: Scaffold(
         appBar: AppBar(
           title: Row(
             children: [
               CircleAvatar(
-                backgroundImage: widget.user.imageUrl != null
-                    ? NetworkImage(widget.user.imageUrl!)
-                    : null,
-                child: widget.user.imageUrl == null
-                    ? Text(widget.user.name[0].toUpperCase())
+                backgroundImage:
+                    user.imageUrl != null ? NetworkImage(user.imageUrl!) : null,
+                child: user.imageUrl == null
+                    ? Text(user.name[0].toUpperCase())
                     : null,
               ),
               const SizedBox(width: 10),
-              Text(widget.user.name),
+              Text(user.name),
             ],
           ),
         ),
@@ -52,7 +44,9 @@ class _MessagesViewState extends State<MessagesView> {
             Expanded(
               child: BlocConsumer<MessagesCubit, MessagesState>(
                 listener: (context, state) {
-                  // هنا ممكن تتعامل مع أي تغييرات في الحالة
+                  if (state is MessagesLoaded) {
+                    context.read<MessagesCubit>().markMessagesAsRead();
+                  }
                 },
                 builder: (context, state) {
                   if (state is MessagesLoading) {
@@ -66,6 +60,8 @@ class _MessagesViewState extends State<MessagesView> {
                     }
                     return ListView.builder(
                       reverse: true,
+                      controller:
+                          context.read<MessagesCubit>().scrollController,
                       itemCount: messages.length,
                       itemBuilder: (context, index) {
                         final message = messages[index];
@@ -114,7 +110,7 @@ class _MessagesViewState extends State<MessagesView> {
                           if (messageContent.isNotEmpty) {
                             context.read<MessagesCubit>().sendMessage(
                                   content: messageContent,
-                                  receiverId: widget.user.uId,
+                                  receiverId: user.uId,
                                 );
                             messageController.clear();
                           }

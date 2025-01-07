@@ -12,6 +12,7 @@ class ChatCubit extends Cubit<ChatState> {
   final CommunityRepository communityRepository;
   final FirebaseAuthService firebaseAuthService;
   late final String currentUserId;
+  StreamSubscription? _usersStreamSubscription;
   ChatCubit(
     this.communityRepository,
     this.firebaseAuthService,
@@ -54,11 +55,17 @@ class ChatCubit extends Cubit<ChatState> {
           communityRepository.streamChatUsers(uid: currentUserId);
 
       await for (final usersEither in usersStream) {
+        if (isClosed) return; // تأكد من أن الـ Cubit لم يتم إغلاقه
+
         usersEither.fold(
           (failure) {
-            emit(ChatUsersError(failure.message));
+            if (!isClosed) {
+              emit(ChatUsersError(failure.message));
+            }
           },
           (users) async {
+            if (isClosed) return; // تأكد من أن الـ Cubit لم يتم إغلاقه
+
             final usersWithLastMessage = await Future.wait(
               users.map((user) async {
                 final chatId =
@@ -66,16 +73,36 @@ class ChatCubit extends Cubit<ChatState> {
 
                 final lastMessage =
                     await communityRepository.getLastMessage(chatId: chatId);
-                return user.copyWith(lastMessage: lastMessage);
+
+                final unreadCount =
+                    await communityRepository.getUnreadMessagesCount(
+                  chatId: chatId,
+                  uid: currentUserId,
+                );
+
+                return user.copyWith(
+                  lastMessage: lastMessage,
+                  unreadCounter: unreadCount,
+                );
               }).toList(),
             );
 
-            emit(ChatUsersLoaded(usersWithLastMessage));
+            if (!isClosed) {
+              emit(ChatUsersLoaded(usersWithLastMessage));
+            }
           },
         );
       }
     } catch (e) {
-      emit(ChatUsersError("Failed to load chat users: $e"));
+      if (!isClosed) {
+        emit(ChatUsersError("Failed to load chat users: $e"));
+      }
     }
+  }
+
+  @override
+  Future<void> close() {
+    _usersStreamSubscription?.cancel();
+    return super.close();
   }
 }

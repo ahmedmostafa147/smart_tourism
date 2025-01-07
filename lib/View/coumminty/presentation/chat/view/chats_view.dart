@@ -5,48 +5,53 @@ import 'package:smart_tourism/View/coumminty/presentation/chat/cubit/chats_cubit
 import 'package:smart_tourism/View/coumminty/presentation/widgets/chat_tile.dart';
 import 'package:smart_tourism/injection_container.dart';
 
+import '../../../../../core/services/firebase_auth_service.dart';
+import '../../../domain/repo/comunity_repo.dart';
+
 class ChatsView extends StatelessWidget {
   const ChatsView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => sl<ChatCubit>()..streamChatUsers(),
+      create: (context) => ChatCubit(
+        sl<CommunityRepository>(),
+        sl<FirebaseAuthService>(),
+      )..streamChatUsers(),
       child: Scaffold(
-          appBar: AppBar(
-            title: const Text("Chats"),
-          ),
-          body: BlocBuilder<ChatCubit, ChatState>(
-            builder: (context, state) {
-              if (state is LoadingChatUsers) {
-                return Center(child: CircularProgressIndicator());
-              } else if (state is Error) {
-                return Center(
-                  child: Text(Error as String),
-                );
-              } else if (state is ChatUsersLoaded) {
-                final chatUsers = state.users;
-                if (chatUsers.isEmpty) {
-                  return const Center(child: Text("No chats available."));
-                }
-
-                return ListView.builder(
-                  itemCount: chatUsers.length,
-                  itemBuilder: (context, index) {
-                    final user = chatUsers[index];
-                    return ChatTile(
-                      user: user,
-                      onTap: () {
-                        context.push('/messagesView', extra: user);
-                      },
-                    );
-                  },
-                );
-              } else {
+        appBar: AppBar(
+          title: const Text("Chats"),
+        ),
+        body: BlocBuilder<ChatCubit, ChatState>(
+          builder: (context, state) {
+            if (state is LoadingChatUsers) {
+              return Center(child: CircularProgressIndicator());
+            } else if (state is ChatUsersLoaded) {
+              final chatUsers = state.users;
+              if (chatUsers.isEmpty) {
                 return const Center(child: Text("No chats available."));
               }
-            },
-          )),
+
+              return ListView.builder(
+                itemCount: chatUsers.length,
+                itemBuilder: (context, index) {
+                  final user = chatUsers[index];
+                  return ChatTile(
+                    user: user,
+                    onTap: () {
+                      context.push('/messagesView', extra: user);
+                    },
+                  );
+                },
+              );
+            } else if (state is ChatUsersError) {
+              return Center(child: Text(state.errorMessage));
+            } else {
+              return const Center(child: Text("No chats available."));
+            }
+          },
+        ),
+      ),
     );
   }
 }

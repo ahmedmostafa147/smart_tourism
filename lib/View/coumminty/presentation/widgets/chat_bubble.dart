@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:smart_tourism/View/coumminty/data/model/message_model.dart';
 import 'package:smart_tourism/View/coumminty/domain/entities/message_entity.dart';
-
 import '../../../../core/theme/app_colors.dart';
 
 class ChatBubble extends StatelessWidget {
@@ -46,6 +45,10 @@ class ChatBubble extends StatelessWidget {
                   const Icon(Icons.access_time, size: 12, color: Colors.white),
                 if (messageModel.status == MessageStatus.sent)
                   const Icon(Icons.done, size: 12, color: AppColors.white),
+                if (messageModel.status == MessageStatus.delivered)
+                  const Icon(Icons.done_all, size: 12, color: AppColors.white),
+                if (messageModel.status == MessageStatus.read)
+                  const Icon(Icons.done_all, size: 12, color: Colors.blue),
                 if (messageModel.status == MessageStatus.failed)
                   const Icon(Icons.error, size: 12, color: Colors.red),
               ],

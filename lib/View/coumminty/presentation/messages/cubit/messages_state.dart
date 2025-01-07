@@ -7,6 +7,8 @@ class MessagesInitial extends MessagesState {}
 
 class MessagesLoading extends MessagesState {}
 
+class MessagesLoadingMore extends MessagesState {}
+
 class MessagesLoaded extends MessagesState {
   final List<MessageEntity> messages;
   MessagesLoaded(this.messages);

@@ -179,4 +179,42 @@ class ComunityRepoImpl extends CommunityRepository {
       throw Exception("Failed to load initial messages: $e");
     }
   }
+
+  @override
+  Future<void> updateUnreadMessagesCount({
+    required String chatId,
+    required String userId,
+    bool increment = true,
+  }) async {
+    await _databaseService.updateUnreadMessagesCount(
+      chatId: chatId,
+      userId: userId,
+      chatPath: EndPoints.chats,
+      increment: increment,
+    );
+  }
+
+  @override
+  Future<void> resetUnreadMessagesCount({
+    required String chatId,
+    required String userId,
+  }) async {
+    await _databaseService.resetUnreadMessagesCount(
+      chatId: chatId,
+      userId: userId,
+      chatPath: EndPoints.chats,
+    );
+  }
+
+  @override
+  Future<int> getUnreadMessagesCount({
+    required String chatId,
+    required String uid,
+  }) async {
+    return await _databaseService.getUnreadMessagesCount(
+      chatId: chatId,
+      uid: uid,
+      chatPath: EndPoints.chats,
+    );
+  }
 }

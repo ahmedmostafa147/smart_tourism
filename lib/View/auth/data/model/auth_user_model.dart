@@ -7,8 +7,8 @@ class AuthUserModel extends AuthUserEntites {
     required super.email,
     required super.uId,
     required super.name,
-    required super.imageUrl,
-    required super.phoneNumber,
+    super.imageUrl,
+    super.phoneNumber,
     super.lastMessage,
     super.unreadCounter,
   });

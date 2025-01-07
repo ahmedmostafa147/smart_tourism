@@ -5,19 +5,18 @@ class MessageEntity {
   final String receiverId;
   final DateTime timestamp;
   final bool isRead;
-  final String? replyTo;
   final MessageType type;
+  final int unreadCount;
 
-  const MessageEntity({
-    required this.id,
-    required this.content,
-    required this.senderId,
-    required this.receiverId,
-    required this.timestamp,
-    this.isRead = false,
-    this.replyTo,
-    this.type = MessageType.text,
-  });
+  const MessageEntity(
+      {required this.id,
+      required this.content,
+      required this.senderId,
+      required this.receiverId,
+      required this.timestamp,
+      required this.isRead,
+      required this.type,
+      required this.unreadCount});
 }
 
 enum MessageType { text, image, voice, file }

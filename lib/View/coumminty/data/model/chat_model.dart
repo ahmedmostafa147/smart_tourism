@@ -1,41 +1,33 @@
+import 'package:smart_tourism/View/coumminty/data/model/message_model.dart';
+import 'package:smart_tourism/View/coumminty/domain/entities/message_entity.dart';
+
 class ChatModel {
   final String chatId;
-  final String user1Id;
-  final String user2Id;
-  final DateTime createdAt;
-  final DateTime? updatedAt;
-  final Map<String, dynamic>? lastMessage;
+  final MessageEntity? lastMessage;
+  final int unreadMessagesCount; // إضافة الحقل
 
   ChatModel({
     required this.chatId,
-    required this.user1Id,
-    required this.user2Id,
-    required this.createdAt,
-    this.updatedAt,
     this.lastMessage,
+    this.unreadMessagesCount = 0, // قيمة افتراضية
   });
 
   factory ChatModel.fromMap(Map<String, dynamic> map) {
     return ChatModel(
-      chatId: map['chatId'],
-      user1Id: map['user1Id'],
-      user2Id: map['user2Id'],
-      createdAt: DateTime.fromMillisecondsSinceEpoch(map['createdAt']),
-      updatedAt: map['updatedAt'] != null
-          ? DateTime.fromMillisecondsSinceEpoch(map['updatedAt'])
+      chatId: map['chatId'] ?? '',
+      lastMessage: map['lastMessage'] != null
+          ? MessageModel.fromMap(map['lastMessage'])
           : null,
-      lastMessage: map['lastMessage'],
+      unreadMessagesCount: map['unreadMessagesCount'] ?? 0, // إضافة الحقل
     );
   }
 
   Map<String, dynamic> toMap() {
     return {
       'chatId': chatId,
-      'user1Id': user1Id,
-      'user2Id': user2Id,
-      'createdAt': createdAt.millisecondsSinceEpoch,
-      'updatedAt': updatedAt?.millisecondsSinceEpoch,
-      'lastMessage': lastMessage,
+      'lastMessage':
+          lastMessage != null ? (lastMessage as MessageModel).toMap() : null,
+      'unreadMessagesCount': unreadMessagesCount, // إضافة الحقل
     };
   }
 }
