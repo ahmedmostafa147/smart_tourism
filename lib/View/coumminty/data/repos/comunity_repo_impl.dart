@@ -217,4 +217,15 @@ class ComunityRepoImpl extends CommunityRepository {
       chatPath: EndPoints.chats,
     );
   }
+
+  @override
+  Future<List<AuthUserEntites>> getCachedChatUsers(String uid) async {
+    try {
+      final snapshot = await _databaseService.getCachedChatUsers(uid);
+      return snapshot.map((doc) => AuthUserModel.fromJson(doc.data())).toList();
+    } catch (e) {
+      log("Error loading cached chat users: $e");
+      return [];
+    }
+  }
 }

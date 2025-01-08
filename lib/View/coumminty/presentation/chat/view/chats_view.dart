@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:smart_tourism/View/coumminty/domain/repo/comunity_repo.dart';
 import 'package:smart_tourism/View/coumminty/presentation/chat/cubit/chats_cubit.dart';
 import 'package:smart_tourism/View/coumminty/presentation/widgets/chat_tile.dart';
+import 'package:smart_tourism/core/services/firebase_auth_service.dart';
 import 'package:smart_tourism/injection_container.dart';
-
-import '../../../../../core/services/firebase_auth_service.dart';
-import '../../../domain/repo/comunity_repo.dart';
 
 class ChatsView extends StatelessWidget {
   const ChatsView({Key? key}) : super(key: key);
@@ -17,15 +16,31 @@ class ChatsView extends StatelessWidget {
       create: (context) => ChatCubit(
         sl<CommunityRepository>(),
         sl<FirebaseAuthService>(),
-      )..streamChatUsers(),
+      ),
       child: Scaffold(
         appBar: AppBar(
           title: const Text("Chats"),
         ),
         body: BlocBuilder<ChatCubit, ChatState>(
           builder: (context, state) {
-            if (state is LoadingChatUsers) {
-              return Center(child: CircularProgressIndicator());
+            if (state is ChatInitial) {
+              final cachedUsers = context.read<ChatCubit>().cachedChatUsers;
+              if (cachedUsers.isNotEmpty) {
+                return ListView.builder(
+                  itemCount: cachedUsers.length,
+                  itemBuilder: (context, index) {
+                    final user = cachedUsers[index];
+                    return ChatTile(
+                      user: user,
+                      onTap: () {
+                        context.push('/messagesView', extra: user);
+                      },
+                    );
+                  },
+                );
+              } else {
+                return const Center(child: Text("Start a conversation!"));
+              }
             } else if (state is ChatUsersLoaded) {
               final chatUsers = state.users;
               if (chatUsers.isEmpty) {

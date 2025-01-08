@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dartz/dartz.dart';
 import 'package:smart_tourism/View/auth/domain/entites/auth_user_entites.dart';
 import 'package:smart_tourism/View/coumminty/data/model/message_model.dart';
@@ -82,6 +83,8 @@ abstract class DatabaseService {
     required String chatId,
     required String chatPath,
   });
+  Future<List<QueryDocumentSnapshot<Map<String, dynamic>>>> getCachedChatUsers(
+      String uid);
 
   Future<int> getUnreadMessagesCount(
       {required String chatId, required String chatPath, required String uid});

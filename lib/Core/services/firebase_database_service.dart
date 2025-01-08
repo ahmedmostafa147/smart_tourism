@@ -9,7 +9,8 @@ import 'package:smart_tourism/core/services/database_service.dart';
 import '../../View/auth/domain/entites/auth_user_entites.dart';
 
 class FirestoreDatabaseService implements DatabaseService {
-  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance
+    ..settings = const Settings(persistenceEnabled: true);
 
   @override
   Future<AuthUserEntites> loadUser({
@@ -124,7 +125,6 @@ class FirestoreDatabaseService implements DatabaseService {
         .collection(messagePath)
         .doc(message.id)
         .set(message.toMap());
-    ;
   }
 
   @override
@@ -284,5 +284,21 @@ class FirestoreDatabaseService implements DatabaseService {
     final chatDoc = await _firestore.collection(chatPath).doc(chatId).get();
     final data = chatDoc.data() as Map<String, dynamic>;
     return data['unreadMessagesCount']?[uid] ?? 0;
+  }
+
+  @override
+  Future<List<QueryDocumentSnapshot<Map<String, dynamic>>>> getCachedChatUsers(
+      String uid) async {
+    try {
+      final snapshot = await _firestore
+          .collection('chats')
+          .where('participants', arrayContains: uid)
+          .get(const GetOptions(
+              source: Source.cache)); 
+      return snapshot.docs;
+    } catch (e) {
+      log("Error loading cached chat users: $e");
+      return [];
+    }
   }
 }

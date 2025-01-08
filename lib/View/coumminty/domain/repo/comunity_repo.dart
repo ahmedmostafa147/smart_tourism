@@ -55,6 +55,9 @@ abstract class CommunityRepository {
     required String chatId,
     required String userId,
   });
+
+  Future<List<AuthUserEntites>> getCachedChatUsers(String uid);
+
   Future<int> getUnreadMessagesCount(
       {required String chatId, required String uid});
 }

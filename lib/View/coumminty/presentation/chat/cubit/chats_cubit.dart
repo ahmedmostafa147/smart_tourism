@@ -13,11 +13,71 @@ class ChatCubit extends Cubit<ChatState> {
   final FirebaseAuthService firebaseAuthService;
   late final String currentUserId;
   StreamSubscription? _usersStreamSubscription;
+  List<AuthUserEntites> cachedChatUsers = [];
   ChatCubit(
     this.communityRepository,
     this.firebaseAuthService,
   ) : super(ChatInitial()) {
     currentUserId = firebaseAuthService.getCurrentUser()!.uid;
+    _loadCachedData();
+    _subscribeToChatUsers();
+  }
+  void _loadCachedData() async {
+    try {
+      final cachedUsers =
+          await communityRepository.getCachedChatUsers(currentUserId);
+      if (cachedUsers.isNotEmpty) {
+        cachedChatUsers = cachedUsers;
+        emit(ChatUsersLoaded(cachedUsers));
+      }
+    } catch (e) {
+      log("Error loading cached data: $e");
+    }
+  }
+
+  void _subscribeToChatUsers() {
+    _usersStreamSubscription?.cancel();
+    _usersStreamSubscription =
+        communityRepository.streamChatUsers(uid: currentUserId).listen(
+      (result) {
+        if (!isClosed) {
+          result.fold(
+            (failure) => emit(ChatUsersError(failure.message)),
+            (users) async {
+              final usersWithLastMessage = await Future.wait(
+                users.map((user) async {
+                  final chatId = communityRepository.getChatRoomId(
+                      currentUserId, user.uId);
+
+                  final lastMessage =
+                      await communityRepository.getLastMessage(chatId: chatId);
+
+                  final unreadCount =
+                      await communityRepository.getUnreadMessagesCount(
+                    chatId: chatId,
+                    uid: currentUserId,
+                  );
+
+                  return user.copyWith(
+                    lastMessage: lastMessage,
+                    unreadCounter: unreadCount,
+                  );
+                }).toList(),
+              );
+
+              cachedChatUsers =
+                  usersWithLastMessage; // تحديث البيانات المخزنة مؤقتًا
+              emit(ChatUsersLoaded(usersWithLastMessage));
+            },
+          );
+        }
+      },
+      onError: (error) {
+        if (!isClosed) {
+          emit(ChatUsersError("Failed to load chat users: $error"));
+        }
+      },
+    );
   }
 
   Future<void> loadUser() async {
