@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:smart_tourism/View/Favorite/favorite.dart';
-import 'package:smart_tourism/View/Profile/Information%20Screen.dart';
-import 'package:smart_tourism/View/Search/home_search.dart';
-import 'package:smart_tourism/View/auth/domain/entites/auth_user_entites.dart';
-import 'package:smart_tourism/View/coumminty/presentation/chat/view/chats_view.dart';
-import 'package:smart_tourism/View/coumminty/presentation/community/view/community_view.dart';
+import '../../View/Favorite/favorite.dart';
+import '../../View/Profile/Information%20Screen.dart';
+import '../../View/Search/home_search.dart';
+import '../../View/auth/domain/entites/auth_user_entites.dart';
+import '../../View/coumminty/presentation/chat/view/chats_view.dart';
+import '../../View/coumminty/presentation/community/view/community_view.dart';
 import '../../View/Plan/plan.dart';
 import '../../View/Splash/splash_screen.dart';
 import '../../View/auth/presentation/register/view/register.dart';

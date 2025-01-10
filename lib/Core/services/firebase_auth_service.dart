@@ -1,8 +1,10 @@
 import 'dart:developer';
+
 import 'package:firebase_auth/firebase_auth.dart';
-import '../error/exceptions.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+
+import '../error/exceptions.dart';
 
 class FirebaseAuthService {
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
@@ -76,19 +78,27 @@ class FirebaseAuthService {
       return credential.user!;
     } on FirebaseAuthException catch (e) {
       log("FirebaseAuthService.loginWithEmailAndPassword: ${e.toString()} and ${e.code}");
-
-      if (e.code == 'user-not-found') {
-        throw CustomException(message: "No user found for that email.");
-      } else if (e.code == 'wrong-password') {
+      if (e.code == 'wrong-password' ||
+          e.code == 'user-not-found' ||
+          e.code == 'invalid-credential') {
         throw CustomException(
-            message: "Wrong password provided for that user.");
+          message:
+              "Wrong Password provided or Email not correct. Please try again.",
+        );
+      } else if (e.code == 'network-request-failed') {
+        throw CustomException(
+          message: "Network error occurred. Please try again later.",
+        );
+      } else {
+        throw CustomException(
+          message: "An error occurred. Please try again later.",
+        );
       }
-      throw CustomException(
-          message: "An error occurred. Please try again later.");
     } catch (e) {
       log("FirebaseAuthService.loginWithEmailAndPassword: ${e.toString()}");
       throw CustomException(
-          message: "An error occurred. Please try again later.");
+        message: "An error occurred. Please try again later.",
+      );
     }
   }
 

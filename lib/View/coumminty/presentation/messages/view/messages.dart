@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:smart_tourism/View/auth/domain/entites/auth_user_entites.dart';
-import 'package:smart_tourism/View/coumminty/presentation/messages/cubit/messages_cubit.dart';
-import 'package:smart_tourism/View/coumminty/presentation/widgets/chat_bubble.dart';
-import 'package:smart_tourism/core/services/firebase_auth_service.dart';
-import 'package:smart_tourism/injection_container.dart';
+import '../../../../auth/domain/entites/auth_user_entites.dart';
+import '../cubit/messages_cubit.dart';
+import '../../widgets/chat_bubble.dart';
+import '../../../../../core/services/firebase_auth_service.dart';
+import '../../../../../injection_container.dart';
 
 class MessagesView extends StatelessWidget {
   final AuthUserEntites user;

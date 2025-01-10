@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
-import 'package:smart_tourism/View/coumminty/data/model/message_model.dart';
-import 'package:smart_tourism/core/error/failures.dart';
+import '../../data/model/message_model.dart';
+import '../../../../core/error/failures.dart';
 
 import '../../../auth/domain/entites/auth_user_entites.dart';
 import '../entities/message_entity.dart';

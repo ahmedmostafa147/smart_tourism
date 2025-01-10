@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -21,7 +20,6 @@ class CustomAppBarHome extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: AppColors.secondary,
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           GestureDetector(
             onTap: () {},
@@ -64,49 +62,33 @@ class CustomAppBarHome extends StatelessWidget implements PreferredSizeWidget {
                 const Icon(
                   Icons.keyboard_arrow_down,
                   color: AppColors.white,
-                )
+                ),
               ],
             ),
           ),
           GestureDetector(
-            onTap: () {},
-            child: ClipRRect(
-              borderRadius: const BorderRadius.all(
-                Radius.circular(10),
-              ),
-              child: const Icon(
-                Icons.person,
-                size: 40,
-                color: AppColors.white,
-              ),
-            ),
-          ),
+              onTap: () {},
+              child: IconButton(
+                onPressed: () async {
+                  showDialog(
+                    context: context,
+                    barrierDismissible: false,
+                    builder: (context) => const Center(
+                      child: CircularProgressIndicator(),
+                    ),
+                  );
+
+                  await context.read<LoginCubit>().logout();
+
+                  context.go('/login');
+                },
+                icon: const Icon(
+                  Icons.logout,
+                  color: AppColors.white,
+                ),
+              )),
         ],
       ),
-      actions: [
-        IconButton(
-          onPressed: () async {
-            // إظهار مؤشر تحميل أثناء عملية تسجيل الخروج
-            showDialog(
-              context: context,
-              barrierDismissible: false,
-              builder: (context) => const Center(
-                child: CircularProgressIndicator(),
-              ),
-            );
-
-            // تنفيذ عملية تسجيل الخروج
-            await context.read<LoginCubit>().logout();
-
-            // إعادة توجيه المستخدم إلى شاشة تسجيل الدخول
-            context.go('/login');
-          },
-          icon: const Icon(
-            Icons.logout,
-            color: AppColors.white,
-          ),
-        )
-      ],
     );
   }
 }

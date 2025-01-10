@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:smart_tourism/core/theme/app_text_styles.dart';
 
 import '../../Core/utils/constants/images.dart';
 
@@ -53,16 +54,12 @@ class _MyCustomSplashScreenState extends State<MyCustomSplashScreen>
   }
 
   Future<void> _checkLoginStatus() async {
-    // تأخير بسيط لمحاكاة الـ Splash Screen
     await Future.delayed(Duration(seconds: 2));
 
-    // التحقق من حالة تسجيل الدخول
     final user = FirebaseAuth.instance.currentUser;
     if (user != null) {
-      // المستخدم مسجل دخوله -> الانتقال إلى الصفحة الرئيسية
       context.go('/bottomNavBar');
     } else {
-      // المستخدم غير مسجل دخوله -> الانتقال إلى صفحة التسجيل
       context.go('/login');
     }
   }
@@ -105,11 +102,11 @@ class _MyCustomSplashScreenState extends State<MyCustomSplashScreen>
                 duration: const Duration(milliseconds: 2000),
                 opacity: _textOpacity,
                 child: Text(
-                  'SMART TOURISM',
+                  'CITY TALKS',
                   style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: _animation.value,
-                  ),
+                      fontWeight: FontWeight.bold,
+                      fontSize: _animation.value,
+                      fontFamily: AppTextStyles.mano),
                 ),
               ),
             ],
@@ -128,7 +125,7 @@ class _MyCustomSplashScreenState extends State<MyCustomSplashScreen>
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(30.r),
                 ),
-                child: Image.asset(Assets.imagesSplashViewImage),
+                child: Image.asset(Assets.imagesLogo),
               ),
             ),
           ),

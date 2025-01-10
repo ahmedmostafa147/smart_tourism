@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:smart_tourism/core/theme/app_text_styles.dart';
 
 import 'app_colors.dart';
 import 'app_dimensions.dart';
@@ -37,7 +38,8 @@ ThemeData _buildTheme({
   required Color dividerColor,
   required String languageCode,
 }) {
-  final String fontFamily = languageCode == 'ar' ? 'Cairo' : 'Rubik';
+  final String fontFamily =
+      languageCode == 'ar' ? AppTextStyles.cairo : AppTextStyles.play;
 
   return ThemeData(
     useMaterial3: true,
@@ -127,7 +129,6 @@ ThemeData _buildTheme({
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: AppColors.primary,
       foregroundColor: textColor,
-      
     ),
   );
 }

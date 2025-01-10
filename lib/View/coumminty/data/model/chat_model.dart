@@ -1,5 +1,5 @@
-import 'package:smart_tourism/View/coumminty/data/model/message_model.dart';
-import 'package:smart_tourism/View/coumminty/domain/entities/message_entity.dart';
+import 'message_model.dart';
+import '../../domain/entities/message_entity.dart';
 
 class ChatModel {
   final String chatId;

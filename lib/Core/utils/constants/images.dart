@@ -50,6 +50,10 @@ class Assets {
   /// assets/images/inspirationpana.png
   static const String imagesInspirationpana = "assets/images/inspirationpana.png";
 
+  /// Assets for imagesLogo
+  /// assets/images/logo.png
+  static const String imagesLogo = "assets/images/logo.png";
+
   /// Assets for imagesLogout
   /// assets/images/logout.png
   static const String imagesLogout = "assets/images/logout.png";
@@ -77,10 +81,6 @@ class Assets {
   /// Assets for imagesSearch
   /// assets/images/search.png
   static const String imagesSearch = "assets/images/search.png";
-
-  /// Assets for imagesSplashViewImage
-  /// assets/images/SplashViewImage.png
-  static const String imagesSplashViewImage = "assets/images/SplashViewImage.png";
 
   /// Assets for imagesSquareHeart
   /// assets/images/square-heart.png

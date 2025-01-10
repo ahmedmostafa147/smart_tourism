@@ -2,18 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppTextStyles {
-
   static const String rubik = 'Rubik';
   static const String cairo = 'Cairo';
   static const String mano = 'Mano';
   static const String play = 'paly';
   static const String blaka = 'Blaka';
-  static const String oi = 'Oi';
   const AppTextStyles._();
 
   // Text Styles
   static TextStyle head() => TextStyle(
-        fontSize: 32.sp,
+        fontSize: 50.sp,
         height: 1.3.sp,
       );
 

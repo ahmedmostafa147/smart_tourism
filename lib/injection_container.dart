@@ -11,7 +11,7 @@ import 'core/services/firebase_auth_service.dart';
 import 'core/services/firebase_database_service.dart';
 import 'core/services/language_cache.dart';
 import 'core/theme/cubit/theme_cubit.dart';
-import 'core/lang/local_cubit/language_cubit.dart';
+import 'core/lang/language_cubit.dart';
 
 import 'View/auth/data/repos/auth_repo_impl.dart';
 import 'View/auth/domain/repo/auth_repo.dart';
@@ -29,9 +29,8 @@ Future<void> init() async {
   sl.registerLazySingleton(() => FirebaseFirestore.instance);
 
   //! Core
-  final appCache = AppCache();
-  await appCache.init();
-  sl.registerLazySingleton<AppCache>(() => appCache);
+
+  sl.registerLazySingleton(() => AppCache(sl<SharedPreferences>()));
 
   //! Services
   sl.registerLazySingleton<DatabaseService>(() => FirestoreDatabaseService());

@@ -1,10 +1,10 @@
 import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:smart_tourism/View/auth/data/model/auth_user_model.dart';
-import 'package:smart_tourism/View/coumminty/data/model/message_model.dart';
-import 'package:smart_tourism/View/coumminty/domain/entities/message_entity.dart';
-import 'package:smart_tourism/core/services/database_service.dart';
+import '../../View/auth/data/model/auth_user_model.dart';
+import '../../View/coumminty/data/model/message_model.dart';
+import '../../View/coumminty/domain/entities/message_entity.dart';
+import 'database_service.dart';
 
 import '../../View/auth/domain/entites/auth_user_entites.dart';
 

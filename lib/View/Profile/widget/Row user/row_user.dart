@@ -8,13 +8,14 @@ class RowUser extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 10.0),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20.0),
-        border: Border.all(color: Colors.teal, width: 2.0, style: BorderStyle.solid),
+        border: Border.all(
+            color: Colors.teal, width: 2.0, style: BorderStyle.solid),
       ),
       child: Row(
         children: [
           CircleAvatar(
             radius: 25.0,
-            backgroundImage: AssetImage('assets/images/default_user.png'), // صورة افتراضية
+            backgroundImage: AssetImage('assets/images/default_user.png'),
             backgroundColor: Theme.of(context).primaryColor,
           ),
           SizedBox(width: 15.0),
@@ -50,7 +51,8 @@ class RowUser extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 5.0),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20.0),
-        border: Border.all(color: Colors.teal, width: 2.0, style: BorderStyle.solid),
+        border: Border.all(
+            color: Colors.teal, width: 2.0, style: BorderStyle.solid),
       ),
       child: Row(
         children: const [

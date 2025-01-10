@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:smart_tourism/View/coumminty/domain/repo/comunity_repo.dart';
-import 'package:smart_tourism/core/services/firebase_auth_service.dart';
+import '../../../domain/repo/comunity_repo.dart';
+import '../../../../../core/services/firebase_auth_service.dart';
 
 import '../../../data/model/message_model.dart';
 import '../../../domain/entities/message_entity.dart';

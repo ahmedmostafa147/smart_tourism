@@ -1,11 +1,11 @@
 import 'dart:developer';
 import 'package:dartz/dartz.dart';
-import 'package:smart_tourism/View/auth/data/model/auth_user_model.dart';
-import 'package:smart_tourism/View/auth/domain/entites/auth_user_entites.dart';
-import 'package:smart_tourism/View/coumminty/data/model/message_model.dart';
-import 'package:smart_tourism/View/coumminty/domain/entities/message_entity.dart';
-import 'package:smart_tourism/View/coumminty/domain/repo/comunity_repo.dart';
-import 'package:smart_tourism/core/backend/endpoints.dart';
+import '../../../auth/data/model/auth_user_model.dart';
+import '../../../auth/domain/entites/auth_user_entites.dart';
+import '../model/message_model.dart';
+import '../../domain/entities/message_entity.dart';
+import '../../domain/repo/comunity_repo.dart';
+import '../../../../core/backend/endpoints.dart';
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/services/database_service.dart';

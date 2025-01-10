@@ -14,9 +14,6 @@ class LoginView extends StatelessWidget {
         sl.get<AuthRepo>(),
       ),
       child: Scaffold(
-        appBar: AppBar(
-          title: Text("Login"),
-        ),
         body: LoginBlocConsumerBody(),
       ),
     );

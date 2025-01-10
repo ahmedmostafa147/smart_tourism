@@ -1,10 +1,8 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:dartz/dartz.dart';
-import 'package:smart_tourism/View/auth/domain/entites/auth_user_entites.dart';
-import 'package:smart_tourism/View/coumminty/data/model/message_model.dart';
+import '../../View/auth/domain/entites/auth_user_entites.dart';
+import '../../View/coumminty/data/model/message_model.dart';
 
 import '../../View/coumminty/domain/entities/message_entity.dart';
-import '../error/failures.dart';
 
 abstract class DatabaseService {
   Future<AuthUserEntites> loadUser({

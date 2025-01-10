@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:smart_tourism/View/auth/presentation/login/widgets/forget_password_text.dart';
 
 import '../../auth_widgets/custom_button_auth.dart';
 import '../../auth_widgets/custom_logo_auth.dart';
@@ -28,12 +29,13 @@ class _LoginViewBodyState extends State<LoginViewBody> {
         autovalidateMode: autovalidateMode,
         child: ListView(
           children: [
+            SizedBox(height: 100.h),
             AuthHeader(
               title: "LOGIN",
-              subtitle: "Login To Continue Using Smart Tourism",
-              greetingMessage: "Welcome To Smart Tourism",
+              subtitle: "Login To Continue Using CITY TALKS",
+              greetingMessage: "Welcome To CITY TALKS",
             ),
-            SizedBox(height: 20.h),
+            SizedBox(height: 30.h),
             Column(children: [
               CustomTextFormField(
                 onSaved: (value) {
@@ -50,7 +52,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                   return null;
                 },
               ),
-              SizedBox(height: 20.h),
+              SizedBox(height: 30.h),
               CustomTextFormField(
                 onSaved: (value) {
                   password = value!;
@@ -66,7 +68,9 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                   return null;
                 },
               ),
-              SizedBox(height: 20.h),
+              SizedBox(height: 5.h),
+              ForgetPasswordText(),
+              SizedBox(height: 30.h),
               CustomButtonAuth(
                 title: "Login",
                 onPressed: () {

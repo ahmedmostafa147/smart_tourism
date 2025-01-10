@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:smart_tourism/View/coumminty/presentation/chat/cubit/chats_cubit.dart';
-import 'package:smart_tourism/injection_container.dart';
-import 'package:smart_tourism/View/auth/domain/entites/auth_user_entites.dart';
+import '../../chat/cubit/chats_cubit.dart';
+import '../../../../../injection_container.dart';
+import '../../../../auth/domain/entites/auth_user_entites.dart';
 
 class AllUserAvailableView extends StatelessWidget {
   const AllUserAvailableView({super.key});

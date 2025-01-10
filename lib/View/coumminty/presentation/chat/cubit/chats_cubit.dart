@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:smart_tourism/View/auth/domain/entites/auth_user_entites.dart';
-import 'package:smart_tourism/View/coumminty/domain/repo/comunity_repo.dart';
-import 'package:smart_tourism/core/services/firebase_auth_service.dart';
+import '../../../../auth/domain/entites/auth_user_entites.dart';
+import '../../../domain/repo/comunity_repo.dart';
+import '../../../../../core/services/firebase_auth_service.dart';
 import 'package:meta/meta.dart';
 part 'chats_state.dart';
 

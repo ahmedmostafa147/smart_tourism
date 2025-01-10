@@ -10,7 +10,9 @@ dependencies:
   flutter_screenutil: ^5.9.0 # مكتبة لضبط الأبعاد بناءً على حجم الشاشة
   cached_network_image: ^3.4.1 # لتحميل وعرض الصور من الإنترنت بكفاءة
   awesome_snackbar_content: ^0.1.4 # لعرض رسائل تنبيه جميلة
-
+  flutter_svg: ^2.0.17 # لعرض الصور بصيغة SVG
+  loading_animation_widget: ^1.3.0 # لعرض مؤشر التحميل بشكل جميل
+  
   # State Management
   flutter_bloc: ^8.1.3 # مكتبة إدارة الحالة باستخدام Bloc
   bloc: ^8.1.2 # مكتبة BloC الأساسية
@@ -18,7 +20,7 @@ dependencies:
 
   # Navigation
   go_router: ^14.6.2 # مكتبة للتنقل بين الشاشات مع دعم مسارات مرنة
-  
+  persistent_bottom_nav_bar: ^6.2.1 # لإنشاء شريط تنقل سفلي ثابت
   # Localization
   easy_localization: ^3.0.7 # لتسهيل الترجمة وإدارة اللغات المتعددة
   flutter_localizations:
@@ -37,19 +39,15 @@ dependencies:
   # Media
   image_picker: ^1.1.2 # لاختيار الصور والفيديو من الجهاز
   
-  # Alerts and Loading Indicators
-  loading_indicator: ^3.1.1 # لعرض مؤشرات التحميل أثناء العمليات الطويلة
-  
   # AI and Session Management
   google_generative_ai: ^0.4.3 # مكتبة للتفاعل مع الذكاء الاصطناعي من جوجل
 
   # Utils
-  logger: ^2.0.2 # مكتبة لتسجيل البيانات والأخطاء
   dartz: ^0.10.1 # مكتبة توفر دوال معادلات في دارت
 
   # Dependency Injection
   get_it: ^8.0.3 # لتسجيل الكائنات وحلول الـ Dependency Injection
-  persistent_bottom_nav_bar: ^6.2.1
+  
 
   #firebase
   firebase_auth: ^5.3.4
@@ -63,23 +61,22 @@ dependencies:
   google_sign_in: ^6.2.2
  
   modal_progress_hud_nsn: ^0.5.1 # لعرض مؤشر التحميل على الشاشة
-  loading_animation_widget: ^1.3.0
+  
 
 
 dev_dependencies:
   flutter_launcher_icons: ^0.14.2 # لإنشاء أيقونة التطبيق تلقائيًا
   flutter_test:
     sdk: flutter # لاختبار التطبيقات
-  bloc_test: ^9.1.5 # لاختبار تطبيقات Bloc
   flutter_lints: ^5.0.0 # لتطبيق القواعد اللينية على الكود
-  mockito: ^5.4.4 # لاختبار الـ mocks
+  
 
 flutter_assets:
   assets_path: assets/images/
   output_path: lib/Core/utils/constants
   filename: images.dart
   field_prefix: null
-  flutter_lints: ^3.0.0
+  
 
 flutter:
   uses-material-design: true
@@ -107,11 +104,9 @@ flutter:
     - family: Blaka
       fonts:
         - asset: assets/fonts/Blaka/Blaka-Regular.ttf   
-    - family: Oi
-      fonts:
-        - asset: assets/fonts/Oi/Oi-Regular.ttf
 
 flutter_launcher_icons:
   android: "launcher_icon"
-  image_path: "assets/images/SplashViewImage.png"
-  min_sdk_android: 21 # android min sdk min:16, default 21
+  ios: true
+  image_path: "assets/images/logo.png"
+  min_sdk_android: 23 
