@@ -1,16 +1,30 @@
-# smart_tourism
+# 🧭 Smart Tourism
 
-A new Flutter project.
+> Graduation project: an AI travel planner for 14 Arab countries. Builds a full trip plan from your budget, days and interests.
 
-## Getting Started
+## Features
+- Trip plans built from country, cities, budget, number of days and a short survey
+- "You may like" recommendations based on your interests
+- Traveller community chat
+- AI assistant powered by Gemini
+- Arabic and English, email/Google/Apple/Facebook sign-in
 
-This project is a starting point for a Flutter application.
+## Tech
+Flutter · BLoC · Firebase · Gemini · get_it
 
-A few resources to get you started if this is your first Flutter project:
+### The full project
+| Part | Repo |
+|---|---|
+| Mobile app | this repo |
+| Trip-plan model | [Model-Smart-Tourism](https://github.com/ahmedmostafa147/Model-Smart-Tourism) |
+| "You may like" model | [model_my_like](https://github.com/ahmedmostafa147/model_my_like) |
+| Dataset (28k places) | [A_data_set_for_14_Arab_countries…](https://github.com/ahmedmostafa147/A_data_set_for_14_Arab_countries_that_includes_restaurants_hotels_places) |
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Run it
+```bash
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
+Built by [Ahmed Mostafa](https://github.com/ahmedmostafa147)
